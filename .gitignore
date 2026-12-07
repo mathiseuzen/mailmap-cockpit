@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-electron/
+release/
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+credentials.json
+token*.json
+*.log
+.DS_Store
+Thumbs.db
