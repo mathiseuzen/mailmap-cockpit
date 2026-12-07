@@ -43,7 +43,7 @@ export function isValidEmailSyntax(email: string): boolean {
   return true;
 }
 
-function isDefinitiveNoMxError(errorMsg: string | null): boolean {
+export function isDefinitiveNoMxError(errorMsg: string | null): boolean {
   if (!errorMsg) return true;
   const upper = errorMsg.toUpperCase();
   return (

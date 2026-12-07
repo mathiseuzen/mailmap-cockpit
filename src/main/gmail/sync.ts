@@ -36,6 +36,12 @@ const GENERIC_EMAIL_DOMAINS = new Set([
   'protonmail.com',
 ]);
 
+/** Les fils simulés ou de démo n'existent pas côté Gmail. */
+export function realThreadId(threadId: string | null | undefined): string | null {
+  const clean = threadId?.trim();
+  return clean && !/^(dryrun|demo)-/.test(clean) ? clean : null;
+}
+
 export function extractEmailAddress(rawHeader: string): string {
   if (!rawHeader) return '';
   const angleMatch = rawHeader.match(/<([^<>@\s]+@[^<>@\s]+)>/);
@@ -162,7 +168,7 @@ export async function syncActiveThreads(
 
   const prospects = db.listProspects().filter(
     (p) =>
-      Boolean(p.gmail_thread_id && p.gmail_thread_id.trim().length > 0) &&
+      realThreadId(p.gmail_thread_id) !== null &&
       NON_TERMINAL_SYNC_STATUSES.has(p.status)
   );
 
