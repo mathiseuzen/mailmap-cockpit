@@ -26,12 +26,8 @@ export const DARK_MATTER_MAP_STYLE: maplibregl.StyleSpecification = {
   sources: {
     'carto-dark': {
       type: 'raster',
-      tiles: [
-        'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
-        'https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
-        'https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
-        'https://d.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png',
-      ],
+      // Servi par le processus principal, qui ajoute la clé (src/main/cartoProtocol.ts)
+      tiles: ['carto://tiles/{z}/{x}/{y}'],
       tileSize: 256,
       maxzoom: 20,
       attribution: '© OpenStreetMap · © CARTO',
@@ -501,6 +497,14 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
 
   const [webglSupported, setWebglSupported] = useState<boolean>(() => checkWebGLSupport());
   const [mapReady, setMapReady] = useState<boolean>(false);
+  const [cartoKeyMissing, setCartoKeyMissing] = useState<boolean>(false);
+
+  useEffect(() => {
+    window.mailmap?.carto.getStatus().then(
+      (status) => setCartoKeyMissing(!status.hasApiKey),
+      () => {}
+    );
+  }, []);
   const [hoveredPin, setHoveredPin] = useState<HoveredPinState | null>(null);
   const lastFlownKeyRef = useRef<string | null>(null);
 
@@ -1320,6 +1324,27 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
               ≈ Position approximative (centre commune)
             </div>
           )}
+        </div>
+      )}
+
+      {cartoKeyMissing && webglSupported && (
+        <div
+          role="status"
+          style={{
+            position: 'absolute',
+            bottom: 52,
+            left: 12,
+            zIndex: 20,
+            padding: '5px 10px',
+            borderRadius: 8,
+            background: 'rgba(11, 18, 32, 0.82)',
+            border: '1px solid rgba(148, 163, 184, 0.16)',
+            fontSize: 11,
+            color: '#fbbf24',
+            pointerEvents: 'none',
+          }}
+        >
+          Clé CARTO manquante — Réglages
         </div>
       )}
 
