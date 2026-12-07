@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { cartoTileUrl } from '../src/main/geo/carto';
 import * as v from '../src/main/ipcValidation';
 
 describe('Validation des entrées IPC', () => {
@@ -41,6 +42,19 @@ describe('Validation des entrées IPC', () => {
     expect(v.httpUrl('https://mail.google.com/')).toBe('https://mail.google.com/');
     for (const bad of ['file:///C:/Windows', 'javascript:alert(1)', 'tel:0102', 'pas une url']) {
       expect(() => v.httpUrl(bad)).toThrow();
+    }
+  });
+
+  it('valide la clé CARTO et ne l’ajoute qu’aux tuiles attendues', () => {
+    expect(v.cartoKey('abc123_DEF-456')).toBe('abc123_DEF-456');
+    for (const bad of ['', '   ', 'court', 'abc 123456', 'abc123456\n', 'x'.repeat(501), null, 42]) {
+      expect(() => v.cartoKey(bad)).toThrow();
+    }
+    expect(cartoTileUrl('carto://tiles/12/2074/1409', 'a&b=c#d')).toBe(
+      'https://d.basemaps.cartocdn.com/dark_all/12/2074/1409@2x.png?key=a%26b%3Dc%23d'
+    );
+    for (const bad of ['carto://tiles/1/0/0?x=1', 'carto://tiles/../0/0', 'carto://autre/1/0/0']) {
+      expect(cartoTileUrl(bad, 'abc123')).toBeNull();
     }
   });
 

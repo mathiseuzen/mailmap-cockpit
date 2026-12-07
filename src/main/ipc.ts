@@ -8,6 +8,7 @@ import type {
   AIProvider,
   AppSettings,
   AppToastNotification,
+  CartoKeyStatus,
   GmailConnectionStatus,
   SyncReport,
 } from '../shared/types';
@@ -102,6 +103,7 @@ export function registerIpc(ctx: AppContext, onSettingsChanged: (s: AppSettings)
   const secrets = () =>
     [
       VAULT_KEYS.AI_API_KEY,
+      VAULT_KEYS.CARTO_API_KEY,
       VAULT_KEYS.GMAIL_CLIENT_SECRET,
       VAULT_KEYS.GMAIL_ACCESS_TOKEN,
       VAULT_KEYS.GMAIL_REFRESH_TOKEN,
@@ -397,6 +399,17 @@ export function registerIpc(ctx: AppContext, onSettingsChanged: (s: AppSettings)
   handle(C.AI_GENERATE_HOOK, async (input) => ({
     hook: await generateCustomHook(aiCredentials(), v.hookInput(input)),
   }));
+
+  // -------------------- CARTE --------------------
+  const cartoStatus = (): CartoKeyStatus => {
+    const apiKey = vault.getSecret(VAULT_KEYS.CARTO_API_KEY);
+    return { hasApiKey: Boolean(apiKey), apiKeyMasked: vault.maskSecret(apiKey) };
+  };
+  handle(C.CARTO_GET_STATUS, cartoStatus);
+  handle(C.CARTO_SAVE_KEY, (apiKey) => {
+    vault.setSecret(VAULT_KEYS.CARTO_API_KEY, v.cartoKey(apiKey));
+    return cartoStatus();
+  });
 
   // -------------------- RÉGLAGES --------------------
   const saveSettings = (patch: Partial<AppSettings>) => {

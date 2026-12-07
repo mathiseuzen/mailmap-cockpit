@@ -3,6 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { BrowserWindow, Menu, Tray, app, dialog, session, shell } from 'electron';
 import { IPC_CHANNELS as C } from '../shared/ipc';
 import type { AppSettings } from '../shared/types';
+import { handleCartoTiles, registerCartoScheme } from './cartoProtocol';
 import { MailMapDB } from './db/database';
 import { ensureDefaultOffers } from './db/seed';
 import { GmailClient } from './gmail/client';
@@ -140,6 +141,7 @@ function bootstrap(): void {
 
   const ctx: AppContext = { db: database, vault, oauth, gmail, worker: scheduler, getWindow };
   registerIpc(ctx, applyLoginItem);
+  handleCartoTiles(vault);
 
   let lastSyncMs = 0;
   const autoSync = () => {
@@ -174,6 +176,7 @@ function bootstrap(): void {
 
 app.setName('MailMap Prospection'); // fixe %APPDATA%\MailMap Prospection, en dev comme en production
 app.setAppUserModelId('com.euzen.mailmap-prospection');
+registerCartoScheme();
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();

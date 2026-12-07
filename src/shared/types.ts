@@ -223,6 +223,11 @@ export interface AIConfigStatus {
   apiKeyMasked: string | null;
 }
 
+export interface CartoKeyStatus {
+  hasApiKey: boolean;
+  apiKeyMasked: string | null;
+}
+
 export interface QuotaStatus {
   sentNew24h: number;
   sentFollowups24h: number;

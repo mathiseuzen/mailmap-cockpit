@@ -92,6 +92,10 @@ const api: MailMapAPI = {
     testKey: call(C.AI_TEST_KEY),
     generateHook: call(C.AI_GENERATE_HOOK),
   },
+  carto: {
+    getStatus: call(C.CARTO_GET_STATUS),
+    saveKey: call(C.CARTO_SAVE_KEY),
+  },
   settings: {
     get: call(C.SETTINGS_GET),
     update: call(C.SETTINGS_UPDATE),

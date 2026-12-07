@@ -11,6 +11,7 @@ export const VAULT_KEYS = {
   AI_PROVIDER: 'ai_provider',
   AI_MODEL: 'ai_model',
   AI_API_KEY: 'ai_api_key',
+  CARTO_API_KEY: 'carto_api_key',
 } as const;
 
 export const SECRET_KEYS = VAULT_KEYS;

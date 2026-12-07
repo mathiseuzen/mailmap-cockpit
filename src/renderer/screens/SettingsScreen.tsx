@@ -4,6 +4,7 @@ import type {
   AIProvider,
   AppSettings,
   AppToastNotification,
+  CartoKeyStatus,
   GmailConnectionStatus,
 } from '@shared/types';
 
@@ -37,6 +38,8 @@ export function SettingsScreen({
   const [provider, setProvider] = useState<AIProvider>(aiConfig?.provider ?? 'none');
   const [model, setModel] = useState(aiConfig?.model ?? '');
   const [apiKey, setApiKey] = useState('');
+  const [cartoKey, setCartoKey] = useState('');
+  const [carto, setCarto] = useState<CartoKeyStatus | null>(null);
   const [confirmReal, setConfirmReal] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
 
@@ -50,6 +53,10 @@ export function SettingsScreen({
     setProvider(aiConfig.provider);
     setModel(aiConfig.model);
   }, [aiConfig?.provider, aiConfig?.model]);
+
+  useEffect(() => {
+    window.mailmap.carto.getStatus().then(setCarto, () => {});
+  }, []);
 
   const edit = (change: Partial<AppSettings>) => {
     setForm((prev) => ({ ...prev, ...change }));
@@ -347,6 +354,56 @@ export function SettingsScreen({
                 }
               >
                 Tester la clé enregistrée
+              </button>
+            </div>
+          </form>
+        </section>
+
+        {/* CARTE */}
+        <section className="carte pile">
+          <div className="ligne-entre">
+            <h2>Fond de carte</h2>
+            {carto && (
+              <span className="statut-pilule">
+                <span className={`point-etat ${carto.hasApiKey ? 'ok' : 'off'}`} />
+                {carto.hasApiKey ? 'Clé présente' : 'Clé absente'}
+              </span>
+            )}
+          </div>
+          <form
+            className="pile"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void run(async () => {
+                setCarto(await window.mailmap.carto.saveKey(cartoKey.trim()));
+                setCartoKey('');
+                return 'Clé CARTO enregistrée';
+              });
+            }}
+          >
+            <label className="champ">
+              <span className="champ-label">Clé API CARTO</span>
+              <input
+                type="password"
+                required
+                autoComplete="off"
+                placeholder={carto?.apiKeyMasked ?? 'Coller la clé'}
+                value={cartoKey}
+                onChange={(e) => setCartoKey(e.target.value)}
+              />
+            </label>
+            <div className="ligne">
+              <button type="submit" className="bouton" disabled={busy}>
+                Enregistrer
+              </button>
+              <button
+                type="button"
+                className="lien"
+                onClick={() =>
+                  void window.mailmap.settings.openExternal('https://carto.com/basemaps/apikey/')
+                }
+              >
+                Obtenir une clé
               </button>
             </div>
           </form>

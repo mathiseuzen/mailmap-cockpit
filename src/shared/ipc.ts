@@ -3,6 +3,7 @@ import type {
   AIProvider,
   AppSettings,
   AppToastNotification,
+  CartoKeyStatus,
   CatchUpNotification,
   CompanySearchResult,
   CreateProspectInput,
@@ -83,6 +84,9 @@ export const IPC_CHANNELS = {
   AI_SAVE_CONFIG: 'mailmap:ai:saveConfig',
   AI_TEST_KEY: 'mailmap:ai:testKey',
   AI_GENERATE_HOOK: 'mailmap:ai:generateHook',
+
+  CARTO_GET_STATUS: 'mailmap:carto:getStatus',
+  CARTO_SAVE_KEY: 'mailmap:carto:saveKey',
 
   SETTINGS_GET: 'mailmap:settings:get',
   SETTINGS_UPDATE: 'mailmap:settings:update',
@@ -165,6 +169,10 @@ export interface MailMapAPI {
     saveConfig: (params: { provider: AIProvider; model: string; apiKey?: string }) => Promise<AIConfigStatus>;
     testKey: () => Promise<{ ok: boolean; error: string | null }>;
     generateHook: (input: GenerateHookInput) => Promise<{ hook: string }>;
+  };
+  carto: {
+    getStatus: () => Promise<CartoKeyStatus>;
+    saveKey: (apiKey: string) => Promise<CartoKeyStatus>;
   };
   settings: {
     get: () => Promise<AppSettings>;

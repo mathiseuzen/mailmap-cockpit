@@ -233,6 +233,13 @@ export function hookInput(value: unknown): GenerateHookInput {
   return out as unknown as GenerateHookInput;
 }
 
+/** CARTO ne documente aucun format : on refuse seulement le vide, les blancs et les longueurs absurdes. */
+export function cartoKey(value: unknown): string {
+  const key = str(value, 'clé CARTO', 500, 6);
+  if (/\s/.test(key)) fail('clé CARTO', 'ni espace ni retour à la ligne');
+  return key;
+}
+
 /** Retire tout secret d'un message d'erreur avant de le renvoyer au renderer. */
 export function redact(message: string, secrets: ReadonlyArray<string | null> = []): string {
   let out = message;
