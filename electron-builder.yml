@@ -1,0 +1,31 @@
+appId: com.euzen.mailmap-prospection
+productName: MailMap Prospection
+copyright: Copyright (c) 2026 Mathis Euzen
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - build/**/*
+  - package.json
+asar: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  language: "1036"
+  installerLanguages:
+    - fr_FR
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: MailMap Prospection
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  artifactName: MailMap-Prospection-Setup-${version}.exe
