@@ -12,8 +12,6 @@ export interface StatusMeta {
   label: string;
   shortLabel: string;
   color: string;
-  bg: string;
-  border: string;
   urgencyRank: number;
 }
 
@@ -21,97 +19,73 @@ export const PROSPECT_STATUS_META: Record<ProspectStatus, StatusMeta> = {
   replied: {
     label: 'A répondu',
     shortLabel: 'Répondu',
-    color: '#30d158',
-    bg: 'rgba(48, 209, 88, 0.15)',
-    border: 'rgba(48, 209, 88, 0.42)',
+    color: 'var(--positif)',
     urgencyRank: 1,
   },
   followup_due: {
     label: 'À relancer',
     shortLabel: 'À relancer',
-    color: '#ff9f0a',
-    bg: 'rgba(255, 159, 10, 0.16)',
-    border: 'rgba(255, 159, 10, 0.44)',
+    color: 'var(--orange)',
     urgencyRank: 2,
   },
   meeting: {
     label: 'RDV / Démo',
     shortLabel: 'RDV',
-    color: '#ffd60a',
-    bg: 'rgba(255, 214, 10, 0.15)',
-    border: 'rgba(255, 214, 10, 0.4)',
+    color: 'var(--or)',
     urgencyRank: 5,
   },
   scheduled: {
     label: 'Programmé',
     shortLabel: 'Programmé',
-    color: '#bf5af2',
-    bg: 'rgba(191, 90, 242, 0.16)',
-    border: 'rgba(191, 90, 242, 0.42)',
+    color: 'var(--violet)',
     urgencyRank: 3,
   },
   sent: {
     label: 'Envoyé (attente)',
     shortLabel: 'Envoyé',
-    color: '#0a84ff',
-    bg: 'rgba(10, 132, 255, 0.15)',
-    border: 'rgba(10, 132, 255, 0.38)',
+    color: 'var(--bleu)',
     urgencyRank: 4,
   },
   followed_up_1: {
     label: 'Relancé (1/2)',
     shortLabel: 'Relancé 1',
-    color: '#64d2ff',
-    bg: 'rgba(100, 210, 255, 0.14)',
-    border: 'rgba(100, 210, 255, 0.36)',
+    color: 'var(--ciel)',
     urgencyRank: 4,
   },
   followed_up_2: {
     label: 'Relancé (2/2)',
     shortLabel: 'Relancé 2',
-    color: '#5ac8fa',
-    bg: 'rgba(90, 200, 250, 0.12)',
-    border: 'rgba(90, 200, 250, 0.32)',
+    color: 'var(--ciel)',
     urgencyRank: 4,
   },
   draft: {
     label: 'Brouillon',
     shortLabel: 'Brouillon',
-    color: '#9aa6bf',
-    bg: 'rgba(154, 166, 191, 0.12)',
-    border: 'rgba(154, 166, 191, 0.28)',
+    color: 'var(--neutre)',
     urgencyRank: 8,
   },
   won: {
-    label: 'Client signé 🏆',
-    shortLabel: 'Signé 🏆',
-    color: '#f5c542',
-    bg: 'rgba(245, 197, 66, 0.16)',
-    border: 'rgba(245, 197, 66, 0.45)',
+    label: 'Client signé',
+    shortLabel: 'Signé',
+    color: 'var(--or)',
     urgencyRank: 9,
   },
   bounced: {
     label: 'Bounce (invalide)',
     shortLabel: 'Bounce',
-    color: '#ff453a',
-    bg: 'rgba(255, 69, 58, 0.14)',
-    border: 'rgba(255, 69, 58, 0.38)',
+    color: 'var(--negatif)',
     urgencyRank: 10,
   },
   rejected: {
     label: 'Refus poli',
     shortLabel: 'Refus',
-    color: '#ff6961',
-    bg: 'rgba(255, 105, 97, 0.12)',
-    border: 'rgba(255, 105, 97, 0.28)',
+    color: 'var(--negatif)',
     urgencyRank: 11,
   },
   archived: {
     label: 'Archivé',
     shortLabel: 'Archivé',
-    color: '#75829b',
-    bg: 'rgba(117, 130, 155, 0.11)',
-    border: 'rgba(117, 130, 155, 0.24)',
+    color: 'var(--neutre)',
     urgencyRank: 12,
   },
 };
@@ -126,11 +100,6 @@ export function StatusBadge({ status, compact = false }: StatusBadgeProps): Reac
   return (
     <span
       className="badge-statut"
-      style={{
-        color: meta.color,
-        backgroundColor: meta.bg,
-        borderColor: meta.border,
-      }}
     >
       <span className="dot" style={{ backgroundColor: meta.color }} />
       {compact ? meta.shortLabel : meta.label}
@@ -150,40 +119,26 @@ export function MessageStateBadge({
   step,
 }: MessageStateBadgeProps): React.ReactElement {
   let label = 'Message';
-  let color = '#8d99b3';
-  let bg = 'rgba(141, 153, 179, 0.14)';
-  let border = 'rgba(141, 153, 179, 0.3)';
+  let color = 'var(--neutre)';
 
   if (direction === 'inbound' || state === 'received') {
-    label = '📥 RÉPONSE REÇUE';
-    color = '#30d158';
-    bg = 'rgba(48, 209, 88, 0.18)';
-    border = 'rgba(48, 209, 88, 0.45)';
+    label = 'Réponse reçue';
+    color = 'var(--positif)';
   } else if (state === 'queued' || state === 'sending') {
-    label = state === 'sending' ? '⏳ Envoi en cours' : '🟣 Programmé';
-    color = '#bf5af2';
-    bg = 'rgba(191, 90, 242, 0.16)';
-    border = 'rgba(191, 90, 242, 0.42)';
+    label = state === 'sending' ? 'Envoi en cours' : 'Programmé';
+    color = 'var(--violet)';
   } else if (state === 'sent') {
-    label = '📤 Envoyé';
-    color = '#0a84ff';
-    bg = 'rgba(10, 132, 255, 0.15)';
-    border = 'rgba(10, 132, 255, 0.38)';
+    label = 'Envoyé';
+    color = 'var(--bleu)';
   } else if (state === 'cancelled_due_to_reply') {
-    label = '🛑 Stoppé auto (réponse reçue)';
-    color = '#30d158';
-    bg = 'rgba(48, 209, 88, 0.12)';
-    border = 'rgba(48, 209, 88, 0.32)';
+    label = 'Stoppé auto (réponse reçue)';
+    color = 'var(--positif)';
   } else if (state === 'cancelled_manual') {
-    label = '✕ Annulé';
-    color = '#8d99b3';
-    bg = 'rgba(141, 153, 179, 0.12)';
-    border = 'rgba(141, 153, 179, 0.25)';
+    label = 'Annulé';
+    color = 'var(--neutre)';
   } else if (state === 'failed') {
-    label = '⚠️ Échec envoi';
-    color = '#ff453a';
-    bg = 'rgba(255, 69, 58, 0.16)';
-    border = 'rgba(255, 69, 58, 0.42)';
+    label = 'Échec envoi';
+    color = 'var(--negatif)';
   } else if (state === 'draft') {
     label = 'Brouillon';
   }
@@ -198,10 +153,8 @@ export function MessageStateBadge({
       : null;
 
   return (
-    <span
-      className="badge-statut"
-      style={{ color, backgroundColor: bg, borderColor: border }}
-    >
+    <span className="badge-statut">
+      <span className="dot" style={{ backgroundColor: color }} />
       {label}
       {stepLabel && direction !== 'inbound' ? ` · ${stepLabel}` : ''}
     </span>
@@ -210,12 +163,12 @@ export function MessageStateBadge({
 
 export function formatScheduleProfile(profile: ScheduleProfile): string {
   return profile === 'artisan_terrain'
-    ? '🛠️ Artisan / Terrain (matin tôt · pause midi)'
-    : '🏢 Bureau / PME (08h30-10h · 14h-16h)';
+    ? 'Artisan / Terrain (matin tôt · pause midi)'
+    : 'Bureau / PME (08h30-10h · 14h-16h)';
 }
 
 export function formatScheduleProfileShort(profile: ScheduleProfile): string {
-  return profile === 'artisan_terrain' ? '🛠️ Terrain / Artisan' : '🏢 Bureau / PME';
+  return profile === 'artisan_terrain' ? 'Terrain / Artisan' : 'Bureau / PME';
 }
 
 export function formatDateTimeFr(iso: string | null | undefined): string {

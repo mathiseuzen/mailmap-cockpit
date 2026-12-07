@@ -191,7 +191,7 @@ export function App(): React.ReactElement {
           level: report.newRepliesDetected > 0 ? 'success' : 'info',
           title:
             report.newRepliesDetected > 0
-              ? `🟢 ${report.newRepliesDetected} nouvelle(s) réponse(s) !`
+              ? `${report.newRepliesDetected} nouvelle(s) réponse(s) !`
               : 'Synchronisation terminée',
           body: `${report.checkedThreads} fil(s) vérifié(s) · ${report.movedToFollowupDue} à relancer · ${report.bouncesDetected} bounce(s).`,
         });
@@ -252,7 +252,7 @@ export function App(): React.ReactElement {
         {catchUpNotice && (
           <div className="banniere-rattrapage" role="status">
             <div className="banniere-rattrapage-texte">
-              <Sparkles size={16} style={{ color: 'var(--accent)', flex: 'none' }} />
+              <Sparkles size={16} style={{ color: 'var(--texte-2)', flex: 'none' }} />
               <span>
                 <strong>Rattrapage automatique au réveil :</strong> {catchUpNotice.summary} (
                 {catchUpNotice.count} message{catchUpNotice.count > 1 ? 's' : ''})

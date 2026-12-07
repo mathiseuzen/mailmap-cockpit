@@ -271,7 +271,7 @@ export function NewProspectScreen({
       if (geo.latitude !== null && geo.longitude !== null) {
         pushToast({
           level: 'success',
-          title: '📍 Adresse géolocalisée',
+          title: 'Adresse géolocalisée',
           body: geo.normalized_address ?? `${geo.latitude.toFixed(4)}, ${geo.longitude.toFixed(4)}`,
         });
       } else {
@@ -513,7 +513,7 @@ export function NewProspectScreen({
       const saved = await upsertProspectRecord();
       pushToast({
         level: 'info',
-        title: '💾 Brouillon enregistré',
+        title: 'Brouillon enregistré',
         body: `${saved.company_name} a été ajouté sans mail programmé.`,
         prospectId: saved.id,
       });
@@ -548,7 +548,7 @@ export function NewProspectScreen({
 
       pushToast({
         level: 'success',
-        title: '⚡ Prospect enregistré & programmé !',
+        title: 'Prospect enregistré & programmé !',
         body: `${saved.company_name} — départ prévu : ${
           schedulePreview?.human_label ??
           (msg.scheduled_for ? new Date(msg.scheduled_for).toLocaleString('fr-FR') : 'bientôt')
@@ -594,7 +594,7 @@ export function NewProspectScreen({
           style={{ flex: 'none', alignItems: 'center', justifyContent: 'space-between' }}
         >
           <span>
-            ✏️ <strong>Complétion du brouillon :</strong> {draftProspect.company_name} (
+            <strong>Complétion du brouillon :</strong> {draftProspect.company_name} (
             {draftProspect.email})
           </span>
           <button type="button" className="bouton-discret" onClick={resetForm}>
@@ -682,12 +682,12 @@ export function NewProspectScreen({
                 {mxChecking && <span className="discret">Vérif. MX…</span>}
                 {!mxChecking && mxResult && mxResult.syntaxValid && mxResult.mxValid && (
                   <span style={{ color: 'var(--positif)', fontSize: '0.73rem' }}>
-                    ✅ MX valide
+                    MX valide
                   </span>
                 )}
                 {!mxChecking && mxResult && (!mxResult.syntaxValid || !mxResult.mxValid) && (
                   <span style={{ color: 'var(--negatif)', fontSize: '0.73rem' }}>
-                    ❌ {mxResult.syntaxValid ? 'MX introuvable' : 'Syntaxe invalide'}
+                    {mxResult.syntaxValid ? 'MX introuvable' : 'Syntaxe invalide'}
                   </span>
                 )}
               </span>
@@ -800,8 +800,8 @@ export function NewProspectScreen({
                 value={scheduleProfile}
                 onChange={(e) => setScheduleProfile(e.target.value as ScheduleProfile)}
               >
-                <option value="artisan_terrain">🛠️ Artisan / Terrain (matin tôt · midi)</option>
-                <option value="bureau_pme">🏢 Bureau / PME (08h30 · 14h)</option>
+                <option value="artisan_terrain">Artisan / Terrain (matin tôt · midi)</option>
+                <option value="bureau_pme">Bureau / PME (08h30 · 14h)</option>
               </select>
             </div>
           </div>
@@ -848,7 +848,7 @@ export function NewProspectScreen({
                   }}
                 >
                   <Wand2 size={12} />
-                  <span>{generatingHook ? 'Génération…' : '✨ Générer avec l’IA'}</span>
+                  <span>{generatingHook ? 'Génération…' : 'Générer avec l’IA'}</span>
                 </button>
               ) : (
                 <button type="button" className="lien" onClick={onNavigateSettings}>
@@ -1024,7 +1024,7 @@ export function NewProspectScreen({
               <div className="petit discret">
                 À : <strong style={{ color: 'var(--texte)' }}>{email || 'contact@...'}</strong>
               </div>
-              <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>
+              <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>
                 Objet : {finalSubject}
               </div>
               <div className="mail-corps-integral">{finalBody}</div>
@@ -1081,7 +1081,7 @@ export function NewProspectScreen({
 
               {schedulePreview?.shifted_reason && (
                 <div className="petit" style={{ color: 'var(--orange)' }}>
-                  ↪ {schedulePreview.shifted_reason}
+                  {schedulePreview.shifted_reason}
                 </div>
               )}
 
@@ -1119,7 +1119,7 @@ export function NewProspectScreen({
                   <span>
                     {submitting
                       ? 'Programmation…'
-                      : '⚡ Enregistrer & Programmer au meilleur horaire'}
+                      : 'Enregistrer & Programmer au meilleur horaire'}
                   </span>
                 </button>
 

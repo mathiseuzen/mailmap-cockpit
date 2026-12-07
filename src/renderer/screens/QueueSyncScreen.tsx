@@ -121,7 +121,7 @@ export function QueueSyncScreen({
       await onRefreshAll();
       pushToast({
         level: 'success',
-        title: `⚡ ${res.scheduledCount} relance(s) programmée(s)`,
+        title: `${res.scheduledCount} relance(s) programmée(s)`,
         body: 'Les relances ont été réparties automatiquement sur les meilleurs créneaux.',
       });
     } catch (err) {
@@ -231,7 +231,7 @@ export function QueueSyncScreen({
       if (res.ok) {
         pushToast({
           level: 'success',
-          title: '🧪 Envoi simulé (DRY_RUN)',
+          title: 'Envoi simulé (DRY_RUN)',
           body: `${msg.company_name} marqué comme envoyé sans expédition réelle.`,
         });
       } else {
@@ -301,7 +301,7 @@ export function QueueSyncScreen({
       await onRefreshAll();
       pushToast({
         level: 'success',
-        title: `📥 ${res.importedCount} prospect(s) importé(s) depuis Gmail`,
+        title: `${res.importedCount} prospect(s) importé(s) depuis Gmail`,
         body: 'Leurs fils et messages sont désormais suivis dans MailMap.',
       });
       await handleScanSentHistory();
@@ -350,7 +350,7 @@ export function QueueSyncScreen({
       await onRefreshAll();
       pushToast({
         level: 'success',
-        title: `📊 ${res.importedCount} prospect(s) importé(s)`,
+        title: `${res.importedCount} prospect(s) importé(s)`,
         body:
           res.skippedDuplicates > 0
             ? `${res.skippedDuplicates} doublon(s) ignoré(s).`
@@ -389,7 +389,7 @@ export function QueueSyncScreen({
             className={`onglet-btn ${activeTab === 'queue' ? 'actif' : ''}`}
             onClick={() => setActiveTab('queue')}
           >
-            ⏱️ File d’envoi & Relances dues ({queuedSorted.length + dueFollowups.length})
+            File d’envoi & Relances dues ({queuedSorted.length + dueFollowups.length})
           </button>
           <button
             type="button"
@@ -398,7 +398,7 @@ export function QueueSyncScreen({
             className={`onglet-btn ${activeTab === 'gmail' ? 'actif' : ''}`}
             onClick={() => setActiveTab('gmail')}
           >
-            📥 Rattrapage Gmail (in:sent)
+            Rattrapage Gmail (in:sent)
           </button>
           <button
             type="button"
@@ -407,7 +407,7 @@ export function QueueSyncScreen({
             className={`onglet-btn ${activeTab === 'csv' ? 'actif' : ''}`}
             onClick={() => setActiveTab('csv')}
           >
-            📊 Import CSV (Google Sheet)
+            Import CSV (Google Sheet)
           </button>
         </div>
 
@@ -484,7 +484,7 @@ export function QueueSyncScreen({
                   className="jauge-remplissage"
                   style={{
                     width: `${fuPct}%`,
-                    background: fuPct >= 90 ? 'var(--orange)' : 'var(--violet)',
+                    background: fuPct >= 90 ? 'var(--orange)' : 'var(--accent)',
                   }}
                 />
               </div>
@@ -503,7 +503,7 @@ export function QueueSyncScreen({
               }}
             >
               <div>
-                <h2>🔔 À relancer aujourd’hui ({dueFollowups.length})</h2>
+                <h2>À relancer aujourd’hui ({dueFollowups.length})</h2>
                 <p className="discret petit">
                   Prospects sans réponse après le délai ouvré (J+{settings.followup_1_business_days}{' '}
                   / J+{settings.followup_2_business_days}) prêts à recevoir une relance courte dans
@@ -522,7 +522,7 @@ export function QueueSyncScreen({
                 <span>
                   {validatingAllDue
                     ? 'Programmation…'
-                    : `⚡ Valider toutes les relances dues (${dueFollowups.length})`}
+                    : `Valider toutes les relances dues (${dueFollowups.length})`}
                 </span>
               </button>
             </div>
@@ -574,7 +574,7 @@ export function QueueSyncScreen({
                           void handleScheduleSingleDue(p.id);
                         }}
                       >
-                        ⚡ Programmer relance
+                        Programmer relance
                       </button>
                     </div>
                   </div>
@@ -586,10 +586,10 @@ export function QueueSyncScreen({
           {/* Timeline heure par heure des mails programmés */}
           <section className="carte" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <h2>🟣 Timeline des prochains départs ({queuedSorted.length})</h2>
+              <h2>Timeline des prochains départs ({queuedSorted.length})</h2>
               {settings.global_pause && (
                 <span className="badge-statut" style={{ color: 'var(--orange)', background: 'var(--orange-fond)' }}>
-                  ⏸ Envois suspendus (Pause Globale)
+                  Envois suspendus (Pause Globale)
                 </span>
               )}
             </div>
@@ -632,11 +632,11 @@ export function QueueSyncScreen({
                           textAlign: 'center',
                           padding: '6px 8px',
                           borderRadius: 'var(--rayon-petit)',
-                          background: 'var(--violet-fond)',
-                          border: '1px solid rgba(191, 90, 242, 0.35)',
+                          background: 'var(--surface-2)',
+                          border: '1px solid var(--bordure)',
                         }}
                       >
-                        <div style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--violet)' }}>
+                        <div style={{ fontWeight: 600, fontSize: '1.05rem', color: 'var(--texte)' }}>
                           {hourLabel}
                         </div>
                         <div className="discret" style={{ fontSize: '0.68rem' }}>
@@ -649,7 +649,7 @@ export function QueueSyncScreen({
                           <button
                             type="button"
                             className="lien"
-                            style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--texte)' }}
+                            style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--texte)' }}
                             onClick={() => onOpenProspectInCockpit(msg.prospect_id)}
                           >
                             {msg.company_name}
@@ -712,7 +712,7 @@ export function QueueSyncScreen({
                             }}
                           >
                             <Send size={12} />
-                            <span>🧪 Simuler l’envoi maintenant</span>
+                            <span>Simuler l’envoi maintenant</span>
                           </button>
                         )}
 
@@ -736,7 +736,7 @@ export function QueueSyncScreen({
 
           {/* Historique récent */}
           <section className="carte" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <h2>📜 Historique récent (envoyés, stoppés par réponse ou échecs)</h2>
+            <h2>Historique récent (envoyés, stoppés par réponse ou échecs)</h2>
             {recentHistory.length === 0 ? (
               <div className="discret petit">Aucun événement récent enregistré.</div>
             ) : (
@@ -812,7 +812,7 @@ export function QueueSyncScreen({
             }}
           >
             <div>
-              <h2>📥 Rattrapage de mes mails déjà envoyés sur Gmail (in:sent)</h2>
+              <h2>Rattrapage de mes mails déjà envoyés sur Gmail (in:sent)</h2>
               <p className="discret petit">
                 Rapatrie tes anciens mails de prospection envoyés à la main sur Gmail pour savoir
                 qui a répondu et qui relancer.
@@ -948,7 +948,7 @@ export function QueueSyncScreen({
                           <td>
                             <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
                               {c.already_in_db && (
-                                <span className="tag-discret">✓ Déjà suivi</span>
+                                <span className="tag-discret">Déjà suivi</span>
                               )}
                               {c.has_reply && (
                                 <span
@@ -958,7 +958,7 @@ export function QueueSyncScreen({
                                     background: 'var(--positif-fond)',
                                   }}
                                 >
-                                  🟢 Déjà répondu
+                                  Déjà répondu
                                 </span>
                               )}
                               {c.is_bounced && (
@@ -969,7 +969,7 @@ export function QueueSyncScreen({
                                     background: 'var(--negatif-fond)',
                                   }}
                                 >
-                                  ⚫ Bounce
+                                  Bounce
                                 </span>
                               )}
                               {!c.already_in_db && !c.has_reply && !c.is_bounced && (
@@ -980,7 +980,7 @@ export function QueueSyncScreen({
                                     background: 'var(--orange-fond)',
                                   }}
                                 >
-                                  🟠 Sans réponse (à suivre)
+                                  Sans réponse (à suivre)
                                 </span>
                               )}
                             </div>
@@ -1009,7 +1009,7 @@ export function QueueSyncScreen({
             }}
           >
             <div>
-              <h2>📊 Import CSV (ancien Google Sheet ou extraction locale)</h2>
+              <h2>Import CSV (ancien Google Sheet ou extraction locale)</h2>
               <p className="discret petit">
                 Colonnes reconnues automatiquement : entreprise, contact, email, ville, adresse,
                 code postal, niche, téléphone, site web, notes.
@@ -1050,7 +1050,7 @@ export function QueueSyncScreen({
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
                   <span>
-                    📄 <strong>{csvResult.fileName}</strong> ({csvResult.totalRows} ligne
+                    <strong>{csvResult.fileName}</strong> ({csvResult.totalRows} ligne
                     {csvResult.totalRows > 1 ? 's' : ''})
                   </span>
                   <span className="tag-discret">
@@ -1165,7 +1165,7 @@ export function QueueSyncScreen({
             }}
           >
             <div className="modale-entete">
-              <h2>✏️ Modifier le mail programmé — {editingMsg.company_name}</h2>
+              <h2>Modifier le mail programmé — {editingMsg.company_name}</h2>
               <button
                 type="button"
                 className="bouton-discret"
@@ -1221,7 +1221,7 @@ export function QueueSyncScreen({
             }}
           >
             <div className="modale-entete">
-              <h2>🕒 Décaler l’envoi — {reschedulingMsg.company_name}</h2>
+              <h2>Décaler l’envoi — {reschedulingMsg.company_name}</h2>
               <button
                 type="button"
                 className="bouton-discret"

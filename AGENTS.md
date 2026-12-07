@@ -28,8 +28,9 @@ Référence technique et garde-fous permanents pour tout agent ou modèle travai
 6. **Secrets chiffrés localement** : tous tokens OAuth2 Gmail et clés API IA passent par Windows DPAPI (`electron.safeStorage` dans `src/main/security/vault.ts`). Aucun secret en clair dans le renderer ou les logs.
 7. **Isolation Electron** : `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, validation stricte `https://` / `http://` sur `shell.openExternal`.
 
-## 5. Charte Visuelle (« Cockpit Minuit »)
-- Cohérente avec `Dashboard finance` : fond `#070b14`, surface `#0e1524`, surface secondaire `#151e31`, accent `#0a84ff`, orange `#ff9f0a`, positif `#30d158`, négatif `#ff453a`, police `Inter Variable` locale.
+## 5. Charte Visuelle (« Épuré »)
+- Blanc / gris / anthracite : fond `#f7f7f8`, surfaces blanches, bordures 1px `#e5e5e7`, texte `#1f2225`, accent unique anthracite, police `Inter Variable` locale. Jetons dans `:root` de `src/renderer/styles.css`.
+- Ni dégradé, ni halo, ni emoji décoratif ; couleurs de statut désaturées, en point ou petite pastille uniquement ; icônes `lucide-react` monochromes.
 - Viewport desktop fixe (`overflow: hidden` sur `body`, zones internes scrollables), rail latéral compact (60px → 216px au survol), interface intégralement en français.
 
 ## 6. Environnement Windows PowerShell 5.1 & Commandes

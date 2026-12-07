@@ -243,7 +243,7 @@ export function ContactDetail({
       await onRefreshAll();
       pushToast({
         level: res.mxValid ? 'success' : 'error',
-        title: res.mxValid ? '✅ Serveur MX valide' : '❌ Domaine MX invalide',
+        title: res.mxValid ? 'Serveur MX valide' : 'Domaine MX invalide',
         body: res.mxValid
           ? `${res.email} (${res.mxRecords[0] ?? 'MX vérifié'})`
           : res.error ?? 'Aucun enregistrement MX trouvé.',
@@ -445,7 +445,7 @@ export function ContactDetail({
       if (res.ok) {
         pushToast({
           level: 'success',
-          title: '🧪 Envoi simulé avec succès',
+          title: 'Envoi simulé avec succès',
           body: 'Message marqué envoyé en mode DRY_RUN (0 mail réel expédié).',
         });
       } else {
@@ -478,7 +478,7 @@ export function ContactDetail({
       await onRefreshAll();
       pushToast({
         level: 'success',
-        title: '⚡ Relance programmée',
+        title: 'Relance programmée',
         body: `Départ prévu : ${formatDateTimeFr(msg.scheduled_for)}`,
       });
     } catch (err) {
@@ -769,10 +769,10 @@ export function ContactDetail({
                     style={{
                       color: 'var(--positif)',
                       background: 'var(--positif-fond)',
-                      borderColor: 'rgba(48, 209, 88, 0.38)',
+                      borderColor: 'var(--positif)',
                     }}
                   >
-                    ✅ MX valide
+                    MX valide
                   </span>
                 )}
                 {prospect.email_mx_valid === -1 && (
@@ -781,10 +781,10 @@ export function ContactDetail({
                     style={{
                       color: 'var(--negatif)',
                       background: 'var(--negatif-fond)',
-                      borderColor: 'rgba(255, 69, 58, 0.38)',
+                      borderColor: 'var(--negatif)',
                     }}
                   >
-                    ❌ MX invalide
+                    MX invalide
                   </span>
                 )}
                 {prospect.email_mx_valid === 0 && (
@@ -848,20 +848,15 @@ export function ContactDetail({
 
               {/* Tags Niche / Profil horaire / Offre */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 2 }}>
-                {prospect.niche && <span className="tag-discret">🏷️ {prospect.niche}</span>}
+                {prospect.niche && <span className="tag-discret">{prospect.niche}</span>}
                 <span className="tag-discret">
                   {formatScheduleProfileShort(prospect.schedule_profile)}
                 </span>
                 {(offer?.name ?? prospect.offer_name) && (
                   <span
                     className="tag-discret"
-                    style={{
-                      color: '#82c0ff',
-                      borderColor: 'rgba(10, 132, 255, 0.3)',
-                      background: 'rgba(10, 132, 255, 0.1)',
-                    }}
                   >
-                    🎯 {offer?.name ?? prospect.offer_name}
+                    {offer?.name ?? prospect.offer_name}
                   </span>
                 )}
               </div>
@@ -983,7 +978,7 @@ export function ContactDetail({
                       </div>
                     ) : (
                       <>
-                        <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--texte)' }}>
+                        <div style={{ fontWeight: 600, fontSize: '0.88rem', color: 'var(--texte)' }}>
                           Objet : {msg.subject}
                         </div>
 
@@ -994,10 +989,10 @@ export function ContactDetail({
                               padding: '4px 8px',
                               borderRadius: 6,
                               background: 'var(--orange-fond)',
-                              color: '#ffd58a',
+                              color: 'var(--orange)',
                             }}
                           >
-                            🎯 Accroche utilisée : « {msg.custom_hook_used} »
+                            Accroche utilisée : « {msg.custom_hook_used} »
                           </div>
                         )}
 
@@ -1085,7 +1080,7 @@ export function ContactDetail({
                             }}
                           >
                             <Send size={12} />
-                            <span>🧪 Simuler l’envoi</span>
+                            <span>Simuler l’envoi</span>
                           </button>
                         )}
 
@@ -1129,7 +1124,7 @@ export function ContactDetail({
               {notesSaveState === 'saving'
                 ? 'Enregistrement…'
                 : notesSaveState === 'saved'
-                ? '✓ Enregistré'
+                ? 'Enregistré'
                 : ''}
             </span>
           </div>
@@ -1161,7 +1156,7 @@ export function ContactDetail({
                 style={{ alignSelf: 'flex-start' }}
                 onClick={() => onEditDraftInComposer({ ...prospect, notes: notesText })}
               >
-                ✉️ Rédiger & Programmer
+                Rédiger & Programmer
               </button>
             </div>
           )}
@@ -1170,8 +1165,8 @@ export function ContactDetail({
           {followupEligibility && (
             <div
               style={{
-                border: '1px solid rgba(255, 159, 10, 0.42)',
-                background: 'rgba(255, 159, 10, 0.08)',
+                border: '1px solid var(--bordure-forte)',
+                background: 'var(--surface-2)',
                 borderRadius: 'var(--rayon-moyen)',
                 padding: 'var(--e3)',
                 display: 'flex',
@@ -1181,7 +1176,7 @@ export function ContactDetail({
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <strong style={{ color: 'var(--orange)', fontSize: '0.86rem' }}>
-                  🔔 Préparer la{' '}
+                  Préparer la{' '}
                   {followupEligibility.step === 'followup_1'
                     ? 'Relance 1 (même fil Gmail)'
                     : 'Relance 2 (clôture polie)'}
@@ -1219,7 +1214,7 @@ export function ContactDetail({
                 <span>
                   {schedulingFollowup
                     ? 'Programmation...'
-                    : '⚡ Programmer la relance au meilleur créneau'}
+                    : 'Programmer la relance au meilleur créneau'}
                 </span>
               </button>
             </div>
@@ -1229,8 +1224,8 @@ export function ContactDetail({
           {(prospect.status === 'replied' || prospect.status === 'meeting') && (
             <div
               style={{
-                border: '1px solid rgba(48, 209, 88, 0.4)',
-                background: 'rgba(48, 209, 88, 0.09)',
+                border: '1px solid var(--bordure-forte)',
+                background: 'var(--surface-2)',
                 borderRadius: 'var(--rayon-moyen)',
                 padding: 'var(--e3)',
                 display: 'flex',
@@ -1239,7 +1234,7 @@ export function ContactDetail({
               }}
             >
               <strong style={{ color: 'var(--positif)', fontSize: '0.86rem' }}>
-                🟢 Discussion engagée — qualifier la suite :
+                Discussion engagée — qualifier la suite :
               </strong>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {prospect.status !== 'meeting' && (
@@ -1251,7 +1246,7 @@ export function ContactDetail({
                     }}
                   >
                     <Calendar size={13} />
-                    <span>📅 Marquer RDV pris</span>
+                    <span>Marquer RDV pris</span>
                   </button>
                 )}
                 <button
@@ -1262,7 +1257,7 @@ export function ContactDetail({
                   }}
                 >
                   <Trophy size={13} />
-                  <span>🏆 Client Signé !</span>
+                  <span>Client Signé !</span>
                 </button>
                 <button
                   type="button"
@@ -1272,7 +1267,7 @@ export function ContactDetail({
                   }}
                 >
                   <X size={13} />
-                  <span>✕ Refus poli</span>
+                  <span>Refus poli</span>
                 </button>
               </div>
             </div>
