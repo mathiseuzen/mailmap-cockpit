@@ -5,5 +5,5 @@ export function cartoTileUrl(requestUrl: string, key: string): string | null {
   if (!match) return null;
   const [, z, x, y] = match;
   const subdomain = 'abcd'[(Number(x) + Number(y)) % 4];
-  return `https://${subdomain}.basemaps.cartocdn.com/dark_all/${z}/${x}/${y}@2x.png?key=${encodeURIComponent(key)}`;
+  return `https://${subdomain}.basemaps.cartocdn.com/light_all/${z}/${x}/${y}@2x.png?key=${encodeURIComponent(key)}`;
 }

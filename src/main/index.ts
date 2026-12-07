@@ -44,7 +44,7 @@ function createWindow(onReady: () => void): BrowserWindow {
     height: 860,
     minWidth: 1024,
     minHeight: 680,
-    backgroundColor: '#070b14',
+    backgroundColor: '#f7f7f8',
     icon: path.join(root, 'build/icon.ico'),
     autoHideMenuBar: true,
     webPreferences: {

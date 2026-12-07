@@ -1,36 +1,41 @@
-/* Jetons de design « Cockpit Minuit » — fidèle à Dashboard finance (Mathis) */
+/* Jetons de design : épuré blanc / gris / anthracite */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --fond: #070b14;
-  --surface: #0e1524;
-  --surface-2: #151e31;
-  --surface-3: #1b263d;
-  --bordure: rgba(255, 255, 255, 0.07);
-  --bordure-forte: rgba(255, 255, 255, 0.16);
+  --fond: #f7f7f8;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --surface-3: #ececee;
+  --bordure: #e5e5e7;
+  --bordure-forte: #d2d4d8;
 
-  --texte: #f2f5fb;
-  --texte-2: #8d99b3;
-  --accent: #0a84ff;
-  --accent-fond: #0071e3;
-  --accent-halo: rgba(10, 132, 255, 0.15);
-  --orange: #ff9f0a;
-  --orange-fond: rgba(255, 159, 10, 0.14);
-  --sur-orange: #1c1200;
-  --positif: #30d158;
-  --positif-fond: rgba(48, 209, 88, 0.14);
-  --negatif: #ff453a;
-  --negatif-fond: rgba(255, 69, 58, 0.14);
-  --violet: #bf5af2;
-  --violet-fond: rgba(191, 90, 242, 0.15);
-  --or: #f5c542;
-  --or-fond: rgba(245, 197, 66, 0.15);
-  --ciel: #64d2ff;
-  --ciel-fond: rgba(100, 210, 255, 0.14);
+  --texte: #1f2225;
+  --texte-2: #646a71;
+  --accent: #25282c;
+  --accent-fond: #25282c;
+  --sur-accent: #ffffff;
+  --accent-halo: rgba(37, 40, 44, 0.12);
 
-  --rayon: 16px;
-  --rayon-moyen: 12px;
-  --rayon-petit: 9px;
+  /* Statuts désaturés : texte, points et petites pastilles uniquement */
+  --orange: #95641f;
+  --orange-fond: #faf6ef;
+  --positif: #2f7650;
+  --positif-fond: #f1f7f3;
+  --negatif: #a9463f;
+  --negatif-fond: #fbf2f1;
+  --violet: #72638f;
+  --violet-fond: #f5f3f8;
+  --or: #85701f;
+  --or-fond: #f9f7ee;
+  --bleu: #4c6a91;
+  --ciel: #46798a;
+  --neutre: #8b9097;
+
+  --ombre: 0 4px 16px rgba(20, 22, 25, 0.08);
+
+  --rayon: 10px;
+  --rayon-moyen: 9px;
+  --rayon-petit: 8px;
   --e1: 4px;
   --e2: 8px;
   --e3: 12px;
@@ -74,7 +79,7 @@ h1, h2, h3, h4, p {
 }
 
 h1 {
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   font-weight: 600;
   letter-spacing: -0.015em;
 }
@@ -126,13 +131,13 @@ textarea::-webkit-scrollbar-track {
 .defile::-webkit-scrollbar-thumb,
 .tableau-zone::-webkit-scrollbar-thumb,
 textarea::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--bordure-forte);
   border-radius: 999px;
 }
 
 .defile::-webkit-scrollbar-thumb:hover,
 .tableau-zone::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: var(--neutre);
 }
 
 /* ---------- Empilements ---------- */
@@ -162,7 +167,7 @@ textarea::-webkit-scrollbar-thumb {
 main.zone-principale {
   flex: 1;
   min-height: 0;
-  padding: var(--e3) var(--e4) var(--e4);
+  padding: var(--e4) var(--e5) var(--e5);
   display: flex;
   flex-direction: column;
 }
@@ -173,7 +178,7 @@ main.zone-principale {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--e3);
+  gap: var(--e4);
 }
 
 /* ---------- Rail latéral gauche 60px -> 216px ---------- */
@@ -195,13 +200,13 @@ main.zone-principale {
   padding: var(--e4) var(--e2);
   background: var(--surface);
   border-right: 1px solid var(--bordure);
-  transition: width 180ms ease, box-shadow 180ms ease;
+  transition: width 180ms ease;
 }
 
 .lateral:hover,
 .lateral:focus-within {
   width: 216px;
-  box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--ombre);
 }
 
 .lateral-marque {
@@ -220,7 +225,7 @@ main.zone-principale {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--orange);
+  color: var(--texte);
 }
 
 .lateral-titre {
@@ -239,7 +244,7 @@ main.zone-principale {
 
 .lateral-titre strong {
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--texte);
   letter-spacing: -0.01em;
 }
@@ -278,8 +283,8 @@ main.zone-principale {
 }
 
 .lateral-btn[aria-current="page"] {
-  background: var(--orange-fond);
-  color: var(--orange);
+  background: var(--surface-3);
+  color: var(--texte);
   font-weight: 600;
 }
 
@@ -311,9 +316,9 @@ main.zone-principale {
   padding: 1px 7px;
   border-radius: 999px;
   font-size: var(--t-micro);
-  font-weight: 700;
-  background: var(--orange);
-  color: var(--sur-orange);
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--sur-accent);
   opacity: 0;
   transition: opacity 120ms ease;
 }
@@ -387,27 +392,26 @@ main.zone-principale {
   border-radius: 999px;
   padding: 5px 12px;
   font-size: var(--t-petit);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.01em;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: filter var(--transition), transform var(--transition);
+  transition: background var(--transition);
+  background: var(--surface);
 }
 
 .mode-pilule:hover {
-  filter: brightness(1.1);
+  background: var(--surface-2);
 }
 
 .mode-pilule.simulation {
-  background: rgba(255, 159, 10, 0.16);
   color: var(--orange);
-  border-color: rgba(255, 159, 10, 0.42);
+  border-color: var(--orange);
 }
 
 .mode-pilule.reel {
-  background: rgba(48, 209, 88, 0.16);
   color: var(--positif);
-  border-color: rgba(48, 209, 88, 0.42);
+  border-color: var(--positif);
 }
 
 .statut-pilule {
@@ -416,7 +420,7 @@ main.zone-principale {
   gap: 6px;
   padding: 5px 11px;
   border-radius: 999px;
-  background: var(--surface-2);
+  background: var(--surface);
   border: 1px solid var(--bordure);
   font-size: var(--t-petit);
   color: var(--texte-2);
@@ -441,7 +445,6 @@ main.zone-principale {
 
 .point-etat.ok {
   background: var(--positif);
-  box-shadow: 0 0 8px rgba(48, 209, 88, 0.6);
 }
 
 .point-etat.warn {
@@ -462,8 +465,8 @@ main.zone-principale {
   margin: var(--e2) var(--e4) 0;
   padding: 9px var(--e4);
   border-radius: var(--rayon-moyen);
-  background: linear-gradient(90deg, rgba(10, 132, 255, 0.16), rgba(191, 90, 242, 0.12));
-  border: 1px solid rgba(10, 132, 255, 0.35);
+  background: var(--surface);
+  border: 1px solid var(--bordure-forte);
   font-size: var(--t-petit);
 }
 
@@ -479,7 +482,7 @@ main.zone-principale {
   background: var(--surface);
   border: 1px solid var(--bordure);
   border-radius: var(--rayon);
-  padding: var(--e4);
+  padding: var(--e5);
 }
 
 .carte-compacte {
@@ -492,7 +495,7 @@ main.zone-principale {
 .etiquette {
   color: var(--texte-2);
   font-size: var(--t-micro);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -510,20 +513,20 @@ main.zone-principale {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--orange);
-  color: var(--sur-orange);
-  font-weight: 600;
+  border: 1px solid var(--accent);
+  border-radius: var(--rayon-petit);
+  background: var(--accent);
+  color: var(--sur-accent);
+  font-weight: 500;
   font-size: var(--t-corps);
   padding: 8px 18px;
   cursor: pointer;
   white-space: nowrap;
-  transition: filter var(--transition), opacity var(--transition);
+  transition: opacity var(--transition);
 }
 
 .bouton:hover:not(:disabled) {
-  filter: brightness(1.1);
+  opacity: 0.86;
 }
 
 .bouton:disabled {
@@ -536,20 +539,20 @@ main.zone-principale {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent-fond);
-  color: #ffffff;
-  font-weight: 600;
+  border: 1px solid var(--accent);
+  border-radius: var(--rayon-petit);
+  background: var(--accent);
+  color: var(--sur-accent);
+  font-weight: 500;
   font-size: var(--t-corps);
   padding: 8px 16px;
   cursor: pointer;
   white-space: nowrap;
-  transition: filter var(--transition), opacity var(--transition);
+  transition: opacity var(--transition);
 }
 
 .bouton-accent:hover:not(:disabled) {
-  filter: brightness(1.12);
+  opacity: 0.86;
 }
 
 .bouton-accent:disabled {
@@ -563,8 +566,8 @@ main.zone-principale {
   justify-content: center;
   gap: 6px;
   border: 1px solid var(--bordure-forte);
-  border-radius: 999px;
-  background: transparent;
+  border-radius: var(--rayon-petit);
+  background: var(--surface);
   color: var(--texte);
   font-size: var(--t-petit);
   font-weight: 500;
@@ -576,7 +579,7 @@ main.zone-principale {
 
 .bouton-discret:hover:not(:disabled) {
   background: var(--surface-2);
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: var(--neutre);
 }
 
 .bouton-discret:disabled {
@@ -585,9 +588,9 @@ main.zone-principale {
 }
 
 .bouton-discret.actif {
-  background: var(--orange-fond);
-  border-color: rgba(255, 159, 10, 0.45);
-  color: var(--orange);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--sur-accent);
 }
 
 .bouton-positif {
@@ -595,19 +598,20 @@ main.zone-principale {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1px solid rgba(48, 209, 88, 0.4);
-  border-radius: 999px;
-  background: var(--positif-fond);
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon-petit);
+  background: var(--surface);
   color: var(--positif);
   font-size: var(--t-petit);
-  font-weight: 600;
+  font-weight: 500;
   padding: 6px 13px;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .bouton-positif:hover:not(:disabled) {
-  background: rgba(48, 209, 88, 0.22);
+  background: var(--positif-fond);
+  border-color: var(--positif);
 }
 
 .bouton-or {
@@ -615,19 +619,20 @@ main.zone-principale {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1px solid rgba(245, 197, 66, 0.45);
-  border-radius: 999px;
-  background: var(--or-fond);
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon-petit);
+  background: var(--surface);
   color: var(--or);
   font-size: var(--t-petit);
-  font-weight: 600;
+  font-weight: 500;
   padding: 6px 13px;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .bouton-or:hover:not(:disabled) {
-  background: rgba(245, 197, 66, 0.24);
+  background: var(--or-fond);
+  border-color: var(--or);
 }
 
 .bouton-danger {
@@ -635,9 +640,9 @@ main.zone-principale {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1px solid rgba(255, 69, 58, 0.35);
-  border-radius: 999px;
-  background: rgba(255, 69, 58, 0.1);
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon-petit);
+  background: var(--surface);
   color: var(--negatif);
   font-size: var(--t-petit);
   font-weight: 500;
@@ -647,7 +652,8 @@ main.zone-principale {
 }
 
 .bouton-danger:hover:not(:disabled) {
-  background: rgba(255, 69, 58, 0.2);
+  background: var(--negatif-fond);
+  border-color: var(--negatif);
 }
 
 .lien {
@@ -656,14 +662,17 @@ main.zone-principale {
   gap: 4px;
   border: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--texte);
   font-size: var(--t-petit);
   cursor: pointer;
   padding: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--bordure-forte);
+  text-underline-offset: 3px;
 }
 
 .lien:hover {
-  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
 input[type="text"],
@@ -677,8 +686,8 @@ input[type="search"],
 select,
 textarea {
   color: var(--texte);
-  background: var(--surface-2);
-  border: 1px solid var(--bordure);
+  background: var(--surface);
+  border: 1px solid var(--bordure-forte);
   border-radius: var(--rayon-petit);
   padding: 8px 11px;
   width: 100%;
@@ -691,7 +700,7 @@ select:focus-visible,
 textarea:focus-visible {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.22);
+  box-shadow: 0 0 0 2px var(--accent-halo);
 }
 
 textarea {
@@ -715,53 +724,20 @@ textarea {
   font-weight: 500;
 }
 
-/* ---------- Animations marqueurs Carte (utilisées par ProspectMap) ---------- */
-@keyframes mapPinPulseRing {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 159, 10, 0.72), 0 0 10px rgba(255, 159, 10, 0.5);
-  }
-  70% {
-    box-shadow: 0 0 0 11px rgba(255, 159, 10, 0), 0 0 14px rgba(255, 159, 10, 0.35);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 159, 10, 0), 0 0 10px rgba(255, 159, 10, 0.5);
-  }
-}
-
-.map-pin-pulse {
-  border-radius: 999px;
-  animation: mapPinPulseRing 1.8s ease-out infinite;
-}
-
-@keyframes mapPinRepliedGlow {
-  0%, 100% {
-    box-shadow: 0 0 0 4px rgba(48, 209, 88, 0.28), 0 0 14px rgba(48, 209, 88, 0.7);
-  }
-  50% {
-    box-shadow: 0 0 0 7px rgba(48, 209, 88, 0.42), 0 0 20px rgba(48, 209, 88, 0.9);
-  }
-}
-
-.map-pin-replied {
-  border-radius: 999px;
-  box-shadow: 0 0 0 4px rgba(48, 209, 88, 0.3), 0 0 14px rgba(48, 209, 88, 0.7);
-  animation: mapPinRepliedGlow 2.4s ease-in-out infinite;
-}
-
-/* Surcharges sombres MapLibre */
+/* Surcharges MapLibre */
 .maplibregl-popup-content {
-  background: var(--surface-2) !important;
+  background: var(--surface) !important;
   color: var(--texte) !important;
   border: 1px solid var(--bordure-forte) !important;
   border-radius: var(--rayon-moyen) !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55) !important;
+  box-shadow: var(--ombre) !important;
   padding: 10px 12px !important;
   font-family: var(--police) !important;
 }
 
 .maplibregl-popup-tip {
-  border-top-color: var(--surface-2) !important;
-  border-bottom-color: var(--surface-2) !important;
+  border-top-color: var(--surface) !important;
+  border-bottom-color: var(--surface) !important;
 }
 
 /* ---------- Badges de statut ---------- */
@@ -772,9 +748,11 @@ textarea {
   padding: 2px 9px;
   border-radius: 999px;
   font-size: var(--t-micro);
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
-  border: 1px solid transparent;
+  border: 1px solid var(--bordure);
+  background: var(--surface);
+  color: var(--texte);
 }
 
 .badge-statut .dot {
@@ -790,7 +768,7 @@ textarea {
   gap: 4px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--surface-2);
+  background: var(--surface);
   border: 1px solid var(--bordure);
   color: var(--texte-2);
   font-size: var(--t-micro);
@@ -802,7 +780,7 @@ textarea {
   flex: none;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--e2);
+  gap: var(--e3);
 }
 
 .kpi-carte {
@@ -810,13 +788,13 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: var(--e2);
-  padding: 10px 14px;
+  padding: var(--e3) var(--e4);
   background: var(--surface);
   border: 1px solid var(--bordure);
   border-radius: var(--rayon-moyen);
   cursor: pointer;
   text-align: left;
-  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+  transition: border-color var(--transition), background var(--transition);
 }
 
 .kpi-carte:hover {
@@ -826,27 +804,15 @@ textarea {
 
 .kpi-carte.actif {
   border-color: var(--accent);
-  background: rgba(10, 132, 255, 0.1);
+  background: var(--surface-2);
 }
 
-.kpi-carte.actif.kpi-vert {
-  border-color: var(--positif);
-  background: var(--positif-fond);
-}
 
-.kpi-carte.actif.kpi-orange {
-  border-color: var(--orange);
-  background: var(--orange-fond);
-}
 
-.kpi-carte.actif.kpi-violet {
-  border-color: var(--violet);
-  background: var(--violet-fond);
-}
 
 .kpi-valeur {
-  font-size: 1.35rem;
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
@@ -922,7 +888,7 @@ textarea {
   gap: 5px;
   width: 100%;
   text-align: left;
-  padding: 11px var(--e3);
+  padding: var(--e3) var(--e4);
   border: 0;
   border-bottom: 1px solid var(--bordure);
   background: transparent;
@@ -935,13 +901,11 @@ textarea {
 }
 
 .prospect-item.urgence-replied {
-  box-shadow: inset 3px 0 0 var(--positif);
-  background: rgba(48, 209, 88, 0.04);
+  box-shadow: inset 2px 0 0 var(--positif);
 }
 
 .prospect-item.urgence-followup {
-  box-shadow: inset 3px 0 0 var(--orange);
-  background: rgba(255, 159, 10, 0.04);
+  box-shadow: inset 2px 0 0 var(--orange);
 }
 
 .prospect-item-ligne1 {
@@ -1011,7 +975,7 @@ textarea {
 }
 
 .fiche-bloc {
-  background: var(--surface-2);
+  background: var(--surface);
   border: 1px solid var(--bordure);
   border-radius: var(--rayon-moyen);
   padding: var(--e3);
@@ -1023,7 +987,7 @@ textarea {
 .timeline-msg {
   border-radius: var(--rayon-moyen);
   border: 1px solid var(--bordure);
-  background: var(--fond);
+  background: var(--surface);
   padding: var(--e3);
   display: flex;
   flex-direction: column;
@@ -1031,13 +995,11 @@ textarea {
 }
 
 .timeline-msg.inbound {
-  border-color: rgba(48, 209, 88, 0.45);
-  background: linear-gradient(180deg, rgba(48, 209, 88, 0.1), rgba(7, 11, 20, 0.92));
+  border-left: 2px solid var(--positif);
 }
 
 .timeline-msg.queued {
-  border-color: rgba(191, 90, 242, 0.42);
-  background: linear-gradient(180deg, rgba(191, 90, 242, 0.09), rgba(7, 11, 20, 0.94));
+  border-left: 2px solid var(--violet);
 }
 
 .timeline-msg.cancelled {
@@ -1045,7 +1007,7 @@ textarea {
 }
 
 .timeline-msg.failed {
-  border-color: rgba(255, 69, 58, 0.45);
+  border-left: 2px solid var(--negatif);
 }
 
 .mail-corps-integral {
@@ -1054,18 +1016,16 @@ textarea {
   font-size: 0.845rem;
   line-height: 1.55;
   color: var(--texte);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--fond);
   border: 1px solid var(--bordure);
   border-radius: var(--rayon-petit);
   padding: 10px 12px;
 }
 
 .hook-surligne {
-  background: rgba(255, 159, 10, 0.18);
-  color: #ffd58a;
-  border-radius: 4px;
+  background: var(--orange-fond);
+  border-bottom: 1px solid var(--orange);
   padding: 1px 4px;
-  box-shadow: inset 0 -1px 0 rgba(255, 159, 10, 0.45);
 }
 
 /* ---------- Écran 2 : Nouveau Prospect ---------- */
@@ -1089,10 +1049,10 @@ textarea {
   z-index: 30;
   max-height: 280px;
   overflow-y: auto;
-  background: var(--surface-2);
+  background: var(--surface);
   border: 1px solid var(--bordure-forte);
   border-radius: var(--rayon-moyen);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  box-shadow: var(--ombre);
 }
 
 .sirene-item {
@@ -1109,7 +1069,7 @@ textarea {
 }
 
 .sirene-item:hover {
-  background: var(--surface-3);
+  background: var(--surface-2);
 }
 
 .grille-champs-2 {
@@ -1144,27 +1104,27 @@ textarea {
 }
 
 .alerte-boite.warning {
-  background: rgba(255, 159, 10, 0.13);
-  border: 1px solid rgba(255, 159, 10, 0.38);
-  color: #ffc266;
+  background: var(--orange-fond);
+  border: 1px solid var(--bordure);
+  color: var(--orange);
 }
 
 .alerte-boite.error {
-  background: rgba(255, 69, 58, 0.14);
-  border: 1px solid rgba(255, 69, 58, 0.42);
-  color: #ff867e;
+  background: var(--negatif-fond);
+  border: 1px solid var(--bordure);
+  color: var(--negatif);
 }
 
 .alerte-boite.info {
-  background: rgba(10, 132, 255, 0.12);
-  border: 1px solid rgba(10, 132, 255, 0.35);
-  color: #82c0ff;
+  background: var(--surface-2);
+  border: 1px solid var(--bordure);
+  color: var(--texte);
 }
 
 .alerte-boite.success {
-  background: rgba(48, 209, 88, 0.12);
-  border: 1px solid rgba(48, 209, 88, 0.35);
-  color: #7ee89a;
+  background: var(--positif-fond);
+  border: 1px solid var(--bordure);
+  color: var(--positif);
 }
 
 /* ---------- Onglets & Tableaux (QueueSync & OffersLab) ---------- */
@@ -1181,7 +1141,7 @@ textarea {
   display: inline-flex;
   background: var(--surface);
   border: 1px solid var(--bordure);
-  border-radius: 999px;
+  border-radius: var(--rayon);
   padding: 3px;
   gap: 3px;
 }
@@ -1191,7 +1151,7 @@ textarea {
   align-items: center;
   gap: 6px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--rayon-petit);
   background: transparent;
   color: var(--texte-2);
   padding: 6px 14px;
@@ -1206,9 +1166,8 @@ textarea {
 }
 
 .onglet-btn.actif {
-  background: var(--orange);
-  color: var(--sur-orange);
-  font-weight: 700;
+  background: var(--accent);
+  color: var(--sur-accent);
 }
 
 .jauge-piste {
@@ -1245,7 +1204,7 @@ textarea {
   z-index: 2;
   background: var(--surface);
   color: var(--texte-2);
-  font-weight: 600;
+  font-weight: 500;
   text-align: left;
   padding: 9px 10px;
   border-bottom: 1px solid var(--bordure-forte);
@@ -1259,7 +1218,7 @@ textarea {
 }
 
 .tableau tr:hover td {
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--surface-2);
 }
 
 .barre-taux {
@@ -1293,7 +1252,7 @@ textarea {
   height: 24px;
   border-radius: 999px;
   border: 1px solid var(--bordure-forte);
-  background: var(--surface-2);
+  background: var(--surface-3);
   cursor: pointer;
   padding: 0;
   flex: none;
@@ -1301,8 +1260,8 @@ textarea {
 }
 
 .switch-btn[aria-checked="true"] {
-  background: var(--positif);
-  border-color: var(--positif);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .switch-btn.orange[aria-checked="true"] {
@@ -1318,8 +1277,9 @@ textarea {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--surface);
   transition: transform var(--transition);
+  box-shadow: 0 1px 2px rgba(20, 22, 25, 0.25);
 }
 
 .switch-btn[aria-checked="true"]::after {
@@ -1331,8 +1291,7 @@ textarea {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(3, 6, 12, 0.72);
-  backdrop-filter: blur(4px);
+  background: rgba(31, 34, 37, 0.32);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1345,7 +1304,7 @@ textarea {
   background: var(--surface);
   border: 1px solid var(--bordure-forte);
   border-radius: var(--rayon);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  box-shadow: var(--ombre);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1396,10 +1355,10 @@ textarea {
   align-items: flex-start;
   gap: 10px;
   padding: 11px 13px;
-  background: var(--surface-2);
+  background: var(--surface);
   border: 1px solid var(--bordure-forte);
   border-radius: var(--rayon-moyen);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--ombre);
   animation: toastEntree 180ms ease-out;
 }
 

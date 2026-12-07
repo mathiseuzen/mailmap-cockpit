@@ -70,8 +70,8 @@ export function TopBar({
           title="Cliquer pour configurer le mode Simulation / Réel dans les Réglages"
         >
           {settings.dry_run
-            ? '🧪 MODE SIMULATION (0 mail réel)'
-            : '🟢 MODE RÉEL'}
+            ? 'MODE SIMULATION (0 mail réel)'
+            : 'MODE RÉEL'}
         </button>
 
         <button

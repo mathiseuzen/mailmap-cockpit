@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
+import { MapPin } from 'lucide-react';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { calculateDistanceKm, formatDistanceEstimate } from '../../main/geo/distance';
-import { checkWebGLSupport, DARK_MATTER_MAP_STYLE } from './ProspectMap';
+import { checkWebGLSupport, DARK_MATTER_MAP_STYLE, HOME_ICON_SVG } from './ProspectMap';
 
 export interface MiniMapProps {
   latitude: number | null;
@@ -119,25 +120,24 @@ export const MiniMap: React.FC<MiniMapProps> = ({
       'width: 24px',
       'height: 24px',
       'border-radius: 9999px',
-      'background: rgba(14, 21, 36, 0.92)',
-      'border: 1.5px solid rgba(148, 163, 184, 0.45)',
+      'background: var(--surface)',
+      'border: 1px solid var(--bordure-forte)',
       'display: flex',
       'align-items: center',
       'justify-content: center',
-      'font-size: 12px',
-      'box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55)',
+      'color: var(--texte)',
     ].join(';');
-    homeEl.textContent = '🏠';
+    homeEl.innerHTML = HOME_ICON_SVG;
 
     const targetEl = document.createElement('div');
     if (label) targetEl.title = label;
     targetEl.style.cssText = [
-      'width: 16px',
-      'height: 16px',
+      'width: 12px',
+      'height: 12px',
       'border-radius: 9999px',
-      'background: #38bdf8',
-      'border: 2.5px solid #ffffff',
-      'box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.3), 0 4px 12px rgba(0, 0, 0, 0.65)',
+      'background: var(--accent)',
+      'border: 2px solid var(--surface)',
+      'box-shadow: 0 0 0 1px var(--accent)',
     ].join(';');
 
     homeMarkerRef.current = new maplibregl.Marker({ element: homeEl, anchor: 'center' })
@@ -195,7 +195,7 @@ export const MiniMap: React.FC<MiniMapProps> = ({
             type: 'line',
             source: ROUTE_SOURCE_ID,
             paint: {
-              'line-color': '#38bdf8',
+              'line-color': '#646a71',
               'line-width': 2,
               'line-dasharray': [2, 2],
               'line-opacity': 0.7,
@@ -215,9 +215,8 @@ export const MiniMap: React.FC<MiniMapProps> = ({
           height: 192,
           width: '100%',
           borderRadius: 12,
-          background:
-            'radial-gradient(circle at 50% 45%, rgba(30, 41, 59, 0.42) 0%, #070b14 82%)',
-          border: '1px dashed rgba(148, 163, 184, 0.22)',
+          background: 'var(--surface-2)',
+          border: '1px dashed var(--bordure-forte)',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
@@ -225,16 +224,16 @@ export const MiniMap: React.FC<MiniMapProps> = ({
           gap: 6,
           padding: 16,
           textAlign: 'center',
-          color: '#64748b',
+          color: 'var(--texte-2)',
           fontSize: 12,
           boxSizing: 'border-box',
         }}
       >
-        <span style={{ fontSize: 20, opacity: 0.8 }}>📍</span>
-        <span style={{ color: '#94a3b8', fontWeight: 500 }}>
+        <MapPin size={20} strokeWidth={1.5} />
+        <span style={{ color: 'var(--texte-2)', fontWeight: 500 }}>
           Aucun emplacement géocodé pour le moment
         </span>
-        <span style={{ fontSize: 11, color: '#64748b', maxWidth: 280 }}>
+        <span style={{ fontSize: 11, color: 'var(--texte-2)', maxWidth: 280 }}>
           Recherchez une entreprise via SIRENE ou saisissez une adresse pour afficher la distance depuis votre domicile.
         </span>
       </div>
@@ -250,8 +249,8 @@ export const MiniMap: React.FC<MiniMapProps> = ({
         width: '100%',
         borderRadius: 12,
         overflow: 'hidden',
-        background: '#070b14',
-        border: '1px solid rgba(148, 163, 184, 0.18)',
+        background: 'var(--surface-2)',
+        border: '1px solid var(--bordure-forte)',
         boxSizing: 'border-box',
       }}
     >
@@ -266,15 +265,14 @@ export const MiniMap: React.FC<MiniMapProps> = ({
             alignItems: 'center',
             justifyContent: 'center',
             gap: 18,
-            background:
-              'radial-gradient(circle at 50% 50%, rgba(14, 28, 54, 0.72) 0%, #070b14 80%)',
-            color: '#cbd5e1',
+            background: 'var(--surface-2)',
+            color: 'var(--texte-2)',
             fontSize: 12,
           }}
         >
-          <span>🏠 Domicile</span>
-          <span style={{ color: '#38bdf8', letterSpacing: 2 }}>• • • ▸</span>
-          <span style={{ color: '#f8fafc', fontWeight: 600 }}>📍 {label || 'Prospect'}</span>
+          <span>Domicile</span>
+          <span style={{ color: 'var(--texte-2)', letterSpacing: 2 }}>• • • ▸</span>
+          <span style={{ color: 'var(--texte)', fontWeight: 600 }}>{label || 'Prospect'}</span>
         </div>
       )}
 
@@ -292,12 +290,10 @@ export const MiniMap: React.FC<MiniMapProps> = ({
           gap: 8,
           padding: '5px 10px',
           borderRadius: 8,
-          background: 'rgba(11, 18, 32, 0.86)',
-          backdropFilter: 'blur(8px)',
-          WebkitBackdropFilter: 'blur(8px)',
-          border: '1px solid rgba(148, 163, 184, 0.18)',
+          background: 'var(--surface)',
+          border: '1px solid var(--bordure-forte)',
           fontSize: 11,
-          color: '#e2e8f0',
+          color: 'var(--texte)',
           pointerEvents: 'none',
         }}
       >
@@ -312,7 +308,7 @@ export const MiniMap: React.FC<MiniMapProps> = ({
           {label || 'Emplacement prospect'}
         </span>
         {distanceInfo && (
-          <span style={{ color: '#38bdf8', fontWeight: 600, flexShrink: 0 }}>
+          <span style={{ color: 'var(--texte-2)', fontWeight: 600, flexShrink: 0 }}>
             {distanceInfo.formatted}
           </span>
         )}

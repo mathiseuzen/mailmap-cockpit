@@ -51,7 +51,7 @@ describe('Validation des entrées IPC', () => {
       expect(() => v.cartoKey(bad)).toThrow();
     }
     expect(cartoTileUrl('carto://tiles/12/2074/1409', 'a&b=c#d')).toBe(
-      'https://d.basemaps.cartocdn.com/dark_all/12/2074/1409@2x.png?key=a%26b%3Dc%23d'
+      'https://d.basemaps.cartocdn.com/light_all/12/2074/1409@2x.png?key=a%26b%3Dc%23d'
     );
     for (const bad of ['carto://tiles/1/0/0?x=1', 'carto://tiles/../0/0', 'carto://autre/1/0/0']) {
       expect(cartoTileUrl(bad, 'abc123')).toBeNull();

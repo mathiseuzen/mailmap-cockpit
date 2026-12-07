@@ -172,7 +172,7 @@ export function CockpitScreen({
       await onRefreshAll();
       pushToast({
         level: 'success',
-        title: '✨ Prospects de démo chargés',
+        title: 'Prospects de démo chargés',
         body: `${res.insertedCount} entreprises locales (Ivry / 94 / Paris 13) ajoutées sur la carte.`,
       });
     } catch (err) {
@@ -197,8 +197,8 @@ export function CockpitScreen({
           }`}
           onClick={() => toggleStatusKpi('replied')}
         >
-          <span className="kpi-libelle">🟢 Réponses à traiter</span>
-          <span className="kpi-valeur" style={{ color: 'var(--positif)' }}>
+          <span className="kpi-libelle"><span className="point-etat" style={{ background: 'var(--positif)' }} />Réponses à traiter</span>
+          <span className="kpi-valeur">
             {kpis.replied}
           </span>
         </button>
@@ -210,8 +210,8 @@ export function CockpitScreen({
           }`}
           onClick={() => toggleStatusKpi('followup_due')}
         >
-          <span className="kpi-libelle">🟠 À relancer aujourd’hui</span>
-          <span className="kpi-valeur" style={{ color: 'var(--orange)' }}>
+          <span className="kpi-libelle"><span className="point-etat" style={{ background: 'var(--orange)' }} />À relancer aujourd’hui</span>
+          <span className="kpi-valeur">
             {kpis.followupDue}
           </span>
         </button>
@@ -223,8 +223,8 @@ export function CockpitScreen({
           }`}
           onClick={() => toggleStatusKpi('scheduled')}
         >
-          <span className="kpi-libelle">🟣 Mails programmés</span>
-          <span className="kpi-valeur" style={{ color: 'var(--violet)' }}>
+          <span className="kpi-libelle"><span className="point-etat" style={{ background: 'var(--violet)' }} />Mails programmés</span>
+          <span className="kpi-valeur">
             {kpis.scheduled}
           </span>
         </button>
@@ -234,8 +234,8 @@ export function CockpitScreen({
           className={`kpi-carte ${activeStatusFilter === 'sent' ? 'actif' : ''}`}
           onClick={() => toggleStatusKpi('sent')}
         >
-          <span className="kpi-libelle">🔵 En attente / Envoyés</span>
-          <span className="kpi-valeur" style={{ color: 'var(--accent)' }}>
+          <span className="kpi-libelle"><span className="point-etat" style={{ background: 'var(--bleu)' }} />En attente / Envoyés</span>
+          <span className="kpi-valeur">
             {kpis.waitingSent}
           </span>
         </button>
@@ -279,9 +279,9 @@ export function CockpitScreen({
                 style={{
                   width: 48,
                   height: 48,
-                  borderRadius: 14,
-                  background: 'var(--orange-fond)',
-                  color: 'var(--orange)',
+                  borderRadius: 'var(--rayon)',
+                  background: 'var(--surface-2)',
+                  color: 'var(--texte-2)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -313,7 +313,7 @@ export function CockpitScreen({
                     void handleSeedDemo();
                   }}
                 >
-                  ✨ Charger les prospects de démo
+                  Charger les prospects de démo
                 </button>
                 <button
                   type="button"
@@ -425,11 +425,11 @@ export function CockpitScreen({
                         <div className="prospect-sujet">
                           {p.next_scheduled_for ? (
                             <span style={{ color: 'var(--violet)' }}>
-                              🟣 Départ prévu {formatDateTimeFr(p.next_scheduled_for)} —{' '}
+                              Départ prévu {formatDateTimeFr(p.next_scheduled_for)} —{' '}
                               {p.last_subject ?? 'Mail programmé'}
                             </span>
                           ) : p.last_subject ? (
-                            <span>✉️ {p.last_subject}</span>
+                            <span>{p.last_subject}</span>
                           ) : (
                             <span className="discret">Brouillon — aucun mail envoyé</span>
                           )}

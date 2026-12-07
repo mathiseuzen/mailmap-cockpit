@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
+import { Home } from 'lucide-react';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import Supercluster from 'supercluster';
 import type { Offer, ProspectStatus, ProspectWithSummary } from '../../shared/types';
@@ -21,6 +22,7 @@ export interface ProspectMapProps {
   offers: Offer[];
 }
 
+// Fond clair (CARTO light_all) ; le nom historique est conservé pour les imports.
 export const DARK_MATTER_MAP_STYLE: maplibregl.StyleSpecification = {
   version: 8,
   sources: {
@@ -38,7 +40,7 @@ export const DARK_MATTER_MAP_STYLE: maplibregl.StyleSpecification = {
       id: 'mailmap-bg',
       type: 'background',
       paint: {
-        'background-color': '#070b14',
+        'background-color': '#f2f2f3',
       },
     },
     {
@@ -52,19 +54,23 @@ export const DARK_MATTER_MAP_STYLE: maplibregl.StyleSpecification = {
 };
 
 export const STATUS_PIN_COLORS: Record<ProspectStatus, string> = {
-  draft: '#8d99b3',
-  scheduled: '#bf5af2',
-  sent: '#0a84ff',
-  followed_up_1: '#64d2ff',
-  followed_up_2: '#64d2ff',
-  followup_due: '#ff9f0a',
-  replied: '#30d158',
-  meeting: '#ffd60a',
-  won: '#f5c542',
-  rejected: '#ff453a',
-  bounced: '#4b5568',
-  archived: '#4b5568',
+  draft: 'var(--neutre)',
+  scheduled: 'var(--violet)',
+  sent: 'var(--bleu)',
+  followed_up_1: 'var(--ciel)',
+  followed_up_2: 'var(--ciel)',
+  followup_due: 'var(--orange)',
+  replied: 'var(--positif)',
+  meeting: 'var(--or)',
+  won: 'var(--or)',
+  rejected: 'var(--negatif)',
+  bounced: 'var(--neutre)',
+  archived: 'var(--neutre)',
 };
+
+// Icône « house » de lucide, pour les marqueurs créés hors React.
+export const HOME_ICON_SVG =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'
 
 const STATUS_LABELS: Record<ProspectStatus, string> = {
   draft: 'Brouillon',
@@ -129,7 +135,7 @@ const PROSPECT_MAP_CSS = `
   width: 100%;
   height: 100%;
   min-height: 360px;
-  background: #070b14;
+  background: var(--surface-2);
   overflow: hidden;
   user-select: none;
   font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
@@ -140,40 +146,36 @@ const PROSPECT_MAP_CSS = `
   inset: 0;
   width: 100%;
   height: 100%;
-  background: #070b14;
+  background: var(--surface-2);
 }
 
 .mailmap-map-root .maplibregl-ctrl-group {
-  background: rgba(14, 21, 36, 0.88) !important;
-  border: 1px solid rgba(148, 163, 184, 0.18) !important;
-  backdrop-filter: blur(10px);
-  border-radius: 10px !important;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45) !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--bordure) !important;
+  border-radius: var(--rayon-petit) !important;
+  box-shadow: none !important;
   overflow: hidden;
 }
 
 .mailmap-map-root .maplibregl-ctrl-group button {
   background-color: transparent !important;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+  border-bottom: 1px solid var(--bordure) !important;
 }
 
 .mailmap-map-root .maplibregl-ctrl-group button:last-child {
   border-bottom: none !important;
 }
 
-.mailmap-map-root .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
-  filter: invert(0.88) hue-rotate(180deg);
-}
 
 .mailmap-map-root .maplibregl-ctrl-attrib {
-  background: rgba(7, 11, 20, 0.72) !important;
-  color: #64748b !important;
+  background: var(--surface) !important;
+  color: var(--texte-2) !important;
   font-size: 10px !important;
   border-radius: 6px !important;
 }
 
 .mailmap-map-root .maplibregl-ctrl-attrib a {
-  color: #94a3b8 !important;
+  color: var(--texte-2) !important;
 }
 
 .mailmap-pin-wrapper {
@@ -187,62 +189,44 @@ const PROSPECT_MAP_CSS = `
 }
 
 .mailmap-pin-core {
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 9999px;
-  border: 2px solid #0b1120;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px rgba(20, 22, 25, 0.25);
+  transition: transform 0.16s ease;
   position: relative;
   z-index: 2;
 }
 
 .mailmap-pin-wrapper:hover .mailmap-pin-core {
-  transform: scale(1.26);
-  border-color: #f8fafc;
+  transform: scale(1.2);
 }
 
 .mailmap-pin-approx .mailmap-pin-core {
-  outline: 1.5px dashed rgba(226, 232, 240, 0.55);
+  outline: 1px dashed var(--neutre);
   outline-offset: 2px;
 }
 
 .map-pin-pulse::before {
   content: '';
   position: absolute;
-  width: 26px;
-  height: 26px;
+  width: 20px;
+  height: 20px;
   border-radius: 9999px;
-  background: rgba(255, 159, 10, 0.42);
-  border: 1.5px solid rgba(255, 159, 10, 0.85);
-  animation: mailmapPulseOrange 1.85s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
-  z-index: 1;
+  border: 1px solid var(--orange);
   pointer-events: none;
 }
 
 .map-pin-replied .mailmap-pin-core {
-  width: 16px;
-  height: 16px;
-  border-color: #dcfce7;
-  box-shadow: 0 0 0 4px rgba(48, 209, 88, 0.28), 0 0 16px rgba(48, 209, 88, 0.85);
+  width: 14px;
+  height: 14px;
 }
 
-.map-pin-replied::after {
-  content: '';
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(48, 209, 88, 0.36) 0%, rgba(48, 209, 88, 0) 72%);
-  animation: mailmapGlowGreen 2.4s ease-in-out infinite;
-  z-index: 1;
-  pointer-events: none;
-}
 
 .map-pin-selected .mailmap-pin-core {
-  transform: scale(1.38) !important;
-  border: 2.5px solid #ffffff !important;
-  box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.35), 0 6px 18px rgba(0, 0, 0, 0.85) !important;
+  transform: scale(1.3) !important;
+  box-shadow: 0 0 0 2px var(--accent) !important;
 }
 
 .mailmap-cluster-btn {
@@ -255,7 +239,7 @@ const PROSPECT_MAP_CSS = `
   align-items: center;
   justify-content: center;
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 1px 3px rgba(20, 22, 25, 0.18));
 }
 
 .mailmap-cluster-btn:hover {
@@ -270,11 +254,11 @@ const PROSPECT_MAP_CSS = `
   width: 28px;
   height: 28px;
   border-radius: 9999px;
-  background: rgba(14, 21, 36, 0.92);
-  border: 1.5px solid rgba(148, 163, 184, 0.4);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
-  font-size: 14px;
+  background: var(--surface);
+  border: 1px solid var(--bordure-forte);
+  box-shadow: 0 1px 3px rgba(20, 22, 25, 0.15);
   cursor: default;
+  color: var(--texte);
 }
 
 .mailmap-home-tooltip {
@@ -285,12 +269,12 @@ const PROSPECT_MAP_CSS = `
   white-space: nowrap;
   padding: 4px 9px;
   border-radius: 7px;
-  background: rgba(11, 18, 32, 0.95);
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  color: #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  color: var(--texte);
   font-size: 11px;
   font-weight: 500;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--ombre);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s ease;
@@ -298,32 +282,6 @@ const PROSPECT_MAP_CSS = `
 
 .mailmap-home-marker:hover .mailmap-home-tooltip {
   opacity: 1;
-}
-
-@keyframes mailmapPulseOrange {
-  0% {
-    transform: scale(0.62);
-    opacity: 0.95;
-  }
-  75% {
-    transform: scale(1.65);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.65);
-    opacity: 0;
-  }
-}
-
-@keyframes mailmapGlowGreen {
-  0%, 100% {
-    transform: scale(0.92);
-    opacity: 0.65;
-  }
-  50% {
-    transform: scale(1.22);
-    opacity: 1;
-  }
 }
 `;
 
@@ -418,27 +376,14 @@ function buildClusterSvgMarkup(
     const segmentLength = (count / safeTotal) * circumference;
     const color = STATUS_PIN_COLORS[st];
     segmentsSvg.push(
-      `<circle cx="${center}" cy="${center}" r="${radius}" fill="none" stroke="${color}" stroke-width="3.6" stroke-dasharray="${segmentLength.toFixed(2)} ${circumference.toFixed(2)}" stroke-dashoffset="${(-dashOffset).toFixed(2)}" />`
+      `<circle cx="${center}" cy="${center}" r="${radius}" fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="${segmentLength.toFixed(2)} ${circumference.toFixed(2)}" stroke-dashoffset="${(-dashOffset).toFixed(2)}" />`
     );
     dashOffset += segmentLength;
   }
 
-  const hasHotStatus = (counts.replied ?? 0) > 0 || (counts.followup_due ?? 0) > 0;
-  const glowColor =
-    (counts.replied ?? 0) > 0
-      ? 'rgba(48, 209, 88, 0.32)'
-      : (counts.followup_due ?? 0) > 0
-        ? 'rgba(255, 159, 10, 0.30)'
-        : 'transparent';
-
   const html = `
     <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="overflow: visible;">
-      ${
-        hasHotStatus
-          ? `<circle cx="${center}" cy="${center}" r="${radius + 2.5}" fill="none" stroke="${glowColor}" stroke-width="4" />`
-          : ''
-      }
-      <circle cx="${center}" cy="${center}" r="${radius - 1.8}" fill="#0e1524" />
+      <circle cx="${center}" cy="${center}" r="${radius - 1.8}" fill="var(--surface)" />
       <g transform="rotate(-90 ${center} ${center})">
         ${segmentsSvg.join('')}
       </g>
@@ -447,9 +392,9 @@ function buildClusterSvgMarkup(
         y="${center}"
         text-anchor="middle"
         dominant-baseline="central"
-        fill="#f8fafc"
+        fill="var(--texte)"
         font-size="${pointCount >= 100 ? 11 : 12.5}"
-        font-weight="700"
+        font-weight="600"
         font-family="Inter, system-ui, sans-serif"
       >${pointCount}</text>
     </svg>
@@ -463,10 +408,10 @@ const QUICK_STATUS_FILTERS: Array<{
   label: string;
 }> = [
   { value: 'all', label: 'Tous' },
-  { value: 'action_needed', label: '⚡ À traiter' },
-  { value: 'replied', label: '🟢 Réponses' },
-  { value: 'followup_due', label: '🟠 À relancer' },
-  { value: 'scheduled', label: '🟣 Programmés' },
+  { value: 'action_needed', label: 'À traiter' },
+  { value: 'replied', label: 'Réponses' },
+  { value: 'followup_due', label: 'À relancer' },
+  { value: 'scheduled', label: 'Programmés' },
 ];
 
 export const ProspectMap: React.FC<ProspectMapProps> = ({
@@ -672,7 +617,7 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
         if (!prospect) continue;
 
         const isSelected = prospect.id === selectedProspectId;
-        const color = STATUS_PIN_COLORS[prospect.status] ?? '#8d99b3';
+        const color = STATUS_PIN_COLORS[prospect.status] ?? 'var(--neutre)';
 
         const wrapper = document.createElement('div');
         const classes = ['mailmap-pin-wrapper'];
@@ -692,9 +637,6 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
         const core = document.createElement('div');
         core.className = 'mailmap-pin-core';
         core.style.backgroundColor = color;
-        if (prospect.status === 'won') {
-          core.style.boxShadow = '0 0 12px rgba(245, 197, 66, 0.78)';
-        }
         wrapper.appendChild(core);
 
         wrapper.addEventListener('mouseenter', () => {
@@ -783,7 +725,7 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [webglSupported, clearMarkers]);
 
-  // Synchronisation du repère domicile 🏠
+  // Synchronisation du repère domicile
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady || !Number.isFinite(homeLat) || !Number.isFinite(homeLng)) return;
@@ -793,7 +735,7 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
     const homeEl = document.createElement('div');
     homeEl.className = 'mailmap-home-marker';
     homeEl.style.zIndex = '12';
-    homeEl.textContent = '🏠';
+    homeEl.innerHTML = HOME_ICON_SVG;
 
     const tooltip = document.createElement('div');
     tooltip.className = 'mailmap-home-tooltip';
@@ -950,10 +892,6 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
       ) : (
         <div
           className="mailmap-map-canvas"
-          style={{
-            background:
-              'radial-gradient(circle at 50% 52%, rgba(14, 28, 54, 0.72) 0%, #070b14 75%)',
-          }}
         >
           {/* Grille radar élégante de repli si WebGL est indisponible */}
           <svg
@@ -963,7 +901,7 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
           >
             <defs>
               <pattern id="mailmap-fallback-grid" width="44" height="44" patternUnits="userSpaceOnUse">
-                <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#1e293b" strokeWidth="1" />
+                <path d="M 44 0 L 0 0 0 44" fill="none" stroke="var(--bordure)" strokeWidth="1" />
               </pattern>
             </defs>
             <rect width="100%" height="100%" fill="url(#mailmap-fallback-grid)" />
@@ -980,13 +918,13 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
             }}
             className="mailmap-home-marker"
           >
-            🏠
+            <Home size={14} strokeWidth={1.75} />
             <div className="mailmap-home-tooltip">{homeLabel}</div>
           </div>
 
           {fallbackProjection.map(({ prospect, xPct, yPct }) => {
             const isSelected = prospect.id === selectedProspectId;
-            const color = STATUS_PIN_COLORS[prospect.status] ?? '#8d99b3';
+            const color = STATUS_PIN_COLORS[prospect.status] ?? 'var(--neutre)';
             const classes = ['mailmap-pin-wrapper'];
             if (prospect.status === 'followup_due') classes.push('map-pin-pulse');
             if (prospect.status === 'replied') classes.push('map-pin-replied');
@@ -1027,9 +965,9 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
               right: 12,
               padding: '5px 10px',
               borderRadius: 8,
-              background: 'rgba(14, 21, 36, 0.88)',
-              border: '1px solid rgba(148, 163, 184, 0.2)',
-              color: '#94a3b8',
+              background: 'var(--surface)',
+              border: '1px solid var(--bordure)',
+              color: 'var(--texte-2)',
               fontSize: 11,
             }}
           >
@@ -1062,11 +1000,8 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
             gap: 5,
             padding: 4,
             borderRadius: 9999,
-            background: 'rgba(11, 18, 32, 0.82)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
-            border: '1px solid rgba(148, 163, 184, 0.18)',
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.42)',
+            background: 'var(--surface)',
+            border: '1px solid var(--bordure)',
             pointerEvents: 'auto',
           }}
         >
@@ -1078,11 +1013,11 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
                 type="button"
                 onClick={() => onStatusFilterChange(item.value)}
                 style={{
-                  border: active ? '1px solid rgba(56, 189, 248, 0.45)' : '1px solid transparent',
-                  background: active ? 'rgba(14, 165, 233, 0.22)' : 'transparent',
-                  color: active ? '#f8fafc' : '#cbd5e1',
+                  border: '1px solid transparent',
+                  background: active ? 'var(--accent)' : 'transparent',
+                  color: active ? 'var(--sur-accent)' : 'var(--texte-2)',
                   fontSize: 12,
-                  fontWeight: active ? 600 : 500,
+                  fontWeight: 500,
                   padding: '5px 11px',
                   borderRadius: 9999,
                   cursor: 'pointer',
@@ -1104,11 +1039,8 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
             gap: 6,
             padding: '4px 6px',
             borderRadius: 12,
-            background: 'rgba(11, 18, 32, 0.82)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
-            border: '1px solid rgba(148, 163, 184, 0.18)',
-            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.42)',
+            background: 'var(--surface)',
+            border: '1px solid var(--bordure)',
             pointerEvents: 'auto',
           }}
         >
@@ -1117,9 +1049,9 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
             value={selectNormalizedNiche}
             onChange={handleNicheSelectChange}
             style={{
-              background: 'rgba(15, 23, 42, 0.9)',
-              color: '#e2e8f0',
-              border: '1px solid rgba(148, 163, 184, 0.22)',
+              background: 'var(--surface-2)',
+              color: 'var(--texte)',
+              border: '1px solid var(--bordure)',
               borderRadius: 8,
               padding: '4px 8px',
               fontSize: 11.5,
@@ -1141,9 +1073,9 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
             value={activeOfferFilter === 'all' ? 'all' : String(activeOfferFilter)}
             onChange={handleOfferSelectChange}
             style={{
-              background: 'rgba(15, 23, 42, 0.9)',
-              color: '#e2e8f0',
-              border: '1px solid rgba(148, 163, 184, 0.22)',
+              background: 'var(--surface-2)',
+              color: 'var(--texte)',
+              border: '1px solid var(--bordure)',
               borderRadius: 8,
               padding: '4px 8px',
               fontSize: 11.5,
@@ -1165,9 +1097,9 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
             onClick={handleRecenterHome}
             title={`Recentrer sur ${homeLabel}`}
             style={{
-              background: 'rgba(30, 41, 59, 0.85)',
-              color: '#f1f5f9',
-              border: '1px solid rgba(148, 163, 184, 0.24)',
+              background: 'var(--surface-2)',
+              color: 'var(--texte)',
+              border: '1px solid var(--bordure)',
               borderRadius: 8,
               padding: '4px 9px',
               fontSize: 11.5,
@@ -1176,7 +1108,7 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
               whiteSpace: 'nowrap',
             }}
           >
-            🏠 Recentrer
+            Recentrer
           </button>
         </div>
       </div>
@@ -1195,13 +1127,11 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
             width: 276,
             padding: '10px 12px',
             borderRadius: 11,
-            background: 'rgba(11, 17, 30, 0.96)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)',
-            border: '1px solid rgba(148, 163, 184, 0.25)',
-            boxShadow: '0 14px 32px rgba(0, 0, 0, 0.65)',
+            background: 'var(--surface)',
+            border: '1px solid var(--bordure)',
+            boxShadow: 'var(--ombre)',
             pointerEvents: 'none',
-            color: '#f8fafc',
+            color: 'var(--texte)',
           }}
         >
           <div
@@ -1215,9 +1145,9 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
           >
             <span
               style={{
-                fontWeight: 700,
+                fontWeight: 600,
                 fontSize: 13,
-                color: '#f8fafc',
+                color: 'var(--texte)',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
@@ -1234,8 +1164,8 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
                 fontWeight: 600,
                 padding: '2px 7px',
                 borderRadius: 9999,
-                background: 'rgba(30, 41, 59, 0.9)',
-                color: STATUS_PIN_COLORS[hoveredPin.prospect.status],
+                background: 'var(--surface-2)',
+                color: 'var(--texte)',
                 whiteSpace: 'nowrap',
                 flexShrink: 0,
               }}
@@ -1255,7 +1185,7 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
           <div
             style={{
               fontSize: 11.5,
-              color: '#94a3b8',
+              color: 'var(--texte-2)',
               marginBottom: 6,
               display: 'flex',
               alignItems: 'center',
@@ -1268,7 +1198,7 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
               {hoveredPin.prospect.city ? ` · ${hoveredPin.prospect.city}` : ''}
             </span>
             {hoveredPin.prospect.distance_km !== null && (
-              <span style={{ color: '#38bdf8', fontWeight: 500, flexShrink: 0 }}>
+              <span style={{ color: 'var(--texte-2)', fontWeight: 500, flexShrink: 0 }}>
                 {hoveredPin.prospect.distance_km.toFixed(1).replace('.', ',')} km
               </span>
             )}
@@ -1277,11 +1207,11 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
           <div
             style={{
               fontSize: 11.5,
-              color: '#e2e8f0',
+              color: 'var(--texte)',
               padding: '5px 7px',
               borderRadius: 7,
-              background: 'rgba(15, 23, 42, 0.85)',
-              border: '1px solid rgba(148, 163, 184, 0.12)',
+              background: 'var(--surface-2)',
+              border: '1px solid var(--bordure)',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',
@@ -1289,7 +1219,7 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
             }}
           >
             {hoveredPin.prospect.last_subject
-              ? `✉️ ${hoveredPin.prospect.last_subject}`
+              ? hoveredPin.prospect.last_subject
               : 'Aucun mail'}
           </div>
 
@@ -1300,12 +1230,12 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
               justifyContent: 'space-between',
               gap: 6,
               fontSize: 11,
-              color: '#cbd5e1',
+              color: 'var(--texte-2)',
             }}
           >
             <span>{formatProspectTimingLine(hoveredPin.prospect)}</span>
             {hoveredPin.prospect.distance_km !== null && hoveredPin.prospect.distance_km < 5 && (
-              <span style={{ color: '#64748b', fontSize: 10.5 }}>
+              <span style={{ color: 'var(--texte-2)', fontSize: 10.5 }}>
                 {formatDistanceEstimate(hoveredPin.prospect.distance_km).split('·')[1]?.trim()}
               </span>
             )}
@@ -1316,9 +1246,9 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
               style={{
                 marginTop: 5,
                 paddingTop: 4,
-                borderTop: '1px dashed rgba(148, 163, 184, 0.2)',
+                borderTop: '1px dashed var(--bordure)',
                 fontSize: 10.5,
-                color: '#fbbf24',
+                color: 'var(--orange)',
               }}
             >
               ≈ Position approximative (centre commune)
@@ -1361,25 +1291,22 @@ export const ProspectMap: React.FC<ProspectMapProps> = ({
           gap: '6px 10px',
           padding: '6px 11px',
           borderRadius: 10,
-          background: 'rgba(11, 18, 32, 0.82)',
-          backdropFilter: 'blur(10px)',
-          WebkitBackdropFilter: 'blur(10px)',
-          border: '1px solid rgba(148, 163, 184, 0.16)',
-          boxShadow: '0 6px 18px rgba(0, 0, 0, 0.4)',
+          background: 'var(--surface)',
+          border: '1px solid var(--bordure)',
           fontSize: 11,
-          color: '#cbd5e1',
+          color: 'var(--texte-2)',
           maxWidth: 'calc(100% - 76px)',
           pointerEvents: 'none',
         }}
       >
-        <LegendItem color="#30d158" label="Répondu" />
-        <LegendItem color="#ff9f0a" label="À relancer" />
-        <LegendItem color="#bf5af2" label="Programmé" />
-        <LegendItem color="#0a84ff" label="Envoyé" />
-        <LegendItem color="#f5c542" label="Signé" />
-        <LegendItem color="#8d99b3" label="Brouillon" />
-        <span style={{ color: '#64748b' }}>·</span>
-        <span style={{ color: '#94a3b8', fontWeight: 500 }}>
+        <LegendItem color="var(--positif)" label="Répondu" />
+        <LegendItem color="var(--orange)" label="À relancer" />
+        <LegendItem color="var(--violet)" label="Programmé" />
+        <LegendItem color="var(--bleu)" label="Envoyé" />
+        <LegendItem color="var(--or)" label="Signé" />
+        <LegendItem color="var(--neutre)" label="Brouillon" />
+        <span style={{ color: 'var(--texte-2)' }}>·</span>
+        <span style={{ color: 'var(--texte-2)', fontWeight: 500 }}>
           {geolocatedProspects.length} sur la carte
           {unlocatedCount > 0 ? ` (${unlocatedCount} sans GPS)` : ''}
         </span>
@@ -1396,7 +1323,6 @@ const LegendItem: React.FC<{ color: string; label: string }> = ({ color, label }
         height: 8,
         borderRadius: '50%',
         backgroundColor: color,
-        boxShadow: `0 0 6px ${color}66`,
       }}
     />
     <span>{label}</span>
